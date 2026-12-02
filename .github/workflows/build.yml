@@ -31,6 +31,7 @@ jobs:
           set -euo pipefail
           targets_file="$RUNNER_TEMP/news-targets.txt"
           : > "$targets_file"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
           latest_daily_dir() {
             find sources/20?? -type f -name main.tex -printf '%h\n' |
