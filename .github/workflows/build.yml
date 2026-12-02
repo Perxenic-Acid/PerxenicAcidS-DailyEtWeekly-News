@@ -37,7 +37,8 @@ jobs:
             find sources/20?? -type f -name main.tex -printf '%h\n' |
               while IFS= read -r dir; do
                 IFS=/ read -r _ year month day <<< "$dir"
-                stamp="$(date -d "$month $day, $year" +%s)"
+                [[ "$year" =~ ^[0-9]{4}$ && "$day" =~ ^[0-9]{2}$ ]] || continue
+                stamp="$(date -d "$month $day, $year" +%s 2>/dev/null)" || continue
                 printf '%s\t%s\n' "$stamp" "$dir"
               done |
               sort -nr -k1,1 |
