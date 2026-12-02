@@ -82,7 +82,7 @@ Axios 12月1日报道，安全初创公司 Adronite 称，其使用 Claude Haiku
 \end{center}
 
 \newsitem{Lean 形式化观察：Waring 上界的“已证明范围”必须读清楚}{数论与形式化验证 · arXiv:2611.38306 · 仓库核查：2026年12月2日}{
-Morley Davidson 的预印本《Linear bounds and restricted moments in Waring's problem》声称，对每个正整数 $k$ 都有 $G(k)<6.873k$，并给出 $G(8)\le38$、$G(9)\le44$ 等结果。作者提供 Lean 4 代码、精确有理数数值证书和复现脚本。其公开仓库说明使用 Lean 4.24.0 与固定版本的 mathlib，并提供 lake build WaringLinear 和证书重放入口。\cite{WaringArxiv2026,WaringRepo2026}
+Morley Davidson 的预印本《Linear bounds and restricted moments in Waring's problem》声称，对每个正整数 $k$ 都有 $G(k)<6.873k$，并给出 $G(8)\le38$、$G(9)\le44$ 等结果。作者提供 Lean 4 代码、精确有理数数值证书和复现脚本。arXiv 页面显示 v1 于11月27日提交，列入12月1日数学新列表；页面未列期刊发表信息，同行评议状态未确认。其公开仓库说明使用 Lean 4.24.0 与固定版本的 mathlib，并提供 lake build WaringLinear 和证书重放入口。\cite{WaringArxiv2026,WaringRepo2026}
 
 但最值得读的不是仓库首页的数字，而是作者自己写的 FORMALIZATION.md：其中明确说明，若要得到完整的尖锐线性表示定理，仍需要初始受限矩估计、光滑和上的解析更新，以及相关混合和的无条件主弧下界。若干 Lean 声明是在明确列出的种子、缩短规则或弧估计前提下推出结论。换言之，Lean 内核核验了已形式化的算术、递推、有限证书和条件定理，却不能把尚未输入的解析估计自动变成已证明事实。\cite{WaringFormalization2026}
 
