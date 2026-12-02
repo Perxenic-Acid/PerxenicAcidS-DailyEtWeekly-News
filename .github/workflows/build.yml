@@ -30,7 +30,7 @@ jobs:
         run: |
           set -euo pipefail
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          export TEXINPUTS="$GITHUB_WORKSPACE//:$GITHUB_WORKSPACE/template//:"
+          export TEXINPUTS=".:$GITHUB_WORKSPACE/template//:"
           targets_file="$(mktemp)"
 
           latest_daily_dir() {
