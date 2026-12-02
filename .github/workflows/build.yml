@@ -120,7 +120,7 @@ jobs:
             printf '%s\n' "$info" | grep -E '^(Pages|Page size|File size):'
             printf '%s\n' "$info" | grep -q 'A3' || { echo "::error file=$dest::PDF page size is not A3"; exit 1; }
             pdftotext -layout "$dest" - | sed -n '1,10p'
-            pdftotext "$dest" - | grep -q '每日有趣新闻' || { echo "::error file=$dest::Expected title text is missing"; exit 1; }
+            pdftotext -layout -enc UTF-8 "$dest" - | tr -d '\r\n\t ' | grep -Fq '每日有趣新闻' || { echo "::error file=$dest::Expected title text is missing"; exit 1; }
           done < "$targets_file"
           rm -f "$targets_file"
           find outputs -type f -name '*.pdf' -print
