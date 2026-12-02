@@ -25,21 +25,21 @@ jobs:
           apt-get update
           apt-get install -y --no-install-recommends fonts-noto-cjk poppler-utils jq
           fc-cache -f
-      - name: Select changed issue directories
+      - name: Select and compile changed issues
         shell: bash
         run: |
           set -euo pipefail
-          targets_file="$GITHUB_WORKSPACE/.news-targets.txt"
-          : > "$targets_file"
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          export TEXINPUTS="$GITHUB_WORKSPACE//:$GITHUB_WORKSPACE/template//:"
+          targets_file="$(mktemp)"
 
           latest_daily_dir() {
-            find sources/20?? -type f -name main.tex -printf '%h\n' |
+            find sources/20?? -type f -name main.tex -printf '%h\\n' |
               while IFS= read -r dir; do
                 IFS=/ read -r _ year month day <<< "$dir"
                 [[ "$year" =~ ^[0-9]{4}$ && "$day" =~ ^[0-9]{2}$ ]] || continue
                 stamp="$(date -d "$month $day, $year" +%s 2>/dev/null)" || continue
-                printf '%s\t%s\n' "$stamp" "$dir"
+                printf '%s\\t%s\\n' "$stamp" "$dir"
               done |
               sort -nr -k1,1 |
               head -n 1 |
@@ -50,42 +50,40 @@ jobs:
             [[ -n "$path" ]] || continue
             case "$path" in
               sources/weekly/*/*/*)
-              if [[ "$path" == */figures/* ]]; then
-                dir="$(printf '%s' "$path" | sed -E 's#/figures/.*$##')"
-              else
-                dir="$(dirname "$path")"
-              fi
-              printf '%s\n' "$dir" >> "$targets_file"
-              ;;
+                if [[ "$path" == */figures/* ]]; then
+                  dir="$(printf '%s' "$path" | sed -E 's#/figures/.*$##')"
+                else
+                  dir="$(dirname "$path")"
+                fi
+                printf '%s\\n' "$dir" >> "$targets_file"
+                ;;
               sources/[0-9][0-9][0-9][0-9]/*/*/*)
-              if [[ "$path" == */figures/* ]]; then
-                dir="$(printf '%s' "$path" | sed -E 's#/figures/.*$##')"
-              else
-                dir="$(dirname "$path")"
-              fi
-              printf '%s\n' "$dir" >> "$targets_file"
-              ;;
+                if [[ "$path" == */figures/* ]]; then
+                  dir="$(printf '%s' "$path" | sed -E 's#/figures/.*$##')"
+                else
+                  dir="$(dirname "$path")"
+                fi
+                printf '%s\\n' "$dir" >> "$targets_file"
+                ;;
               template/*|.github/workflows/*|AGENTS.md)
-              latest_daily_dir >> "$targets_file"
-              ;;
+                latest_daily_dir >> "$targets_file"
+                ;;
             esac
           done < <(git diff-tree --root --no-commit-id --name-only -r "$GITHUB_SHA")
+
           if [[ ! -s "$targets_file" ]]; then
             latest_daily_dir >> "$targets_file"
           fi
           sort -u "$targets_file" -o "$targets_file"
           cat "$targets_file"
           if [[ ! -s "$targets_file" ]]; then
-            echo "::error::No daily issue source directory with main.tex was found"
+            echo "::error::No valid daily issue source directory with main.tex was found"
             exit 1
           fi
-      - name: Compile selected issues
-        shell: bash
-        run: |
-          set -euo pipefail
+
           mkdir -p outputs
-          export TEXINPUTS="$GITHUB_WORKSPACE//:$GITHUB_WORKSPACE/template//:"
           while IFS= read -r dir; do
+            echo "Compiling issue directory: $dir"
             [[ -f "$dir/main.tex" ]] || { echo "::error::$dir/main.tex is missing"; exit 1; }
             rel="$(printf '%s' "$dir" | sed 's#^sources/##')"
             dest="outputs/$rel.pdf"
@@ -93,7 +91,7 @@ jobs:
             (
               cd "$dir"
               xelatex -interaction=nonstopmode -halt-on-error main.tex
-              if grep -Fq '\citation{' main.aux; then
+              if grep -Fq '\\citation{' main.aux; then
                 if [[ ! -f refs.bib ]]; then
                   echo "::error file=$dir/main.tex::Missing refs.bib for cited document" >&2
                   exit 1
@@ -108,15 +106,24 @@ jobs:
                 echo "::error file=$dir/main.tex::Unresolved citations or references remain"
                 exit 1
               fi
+              if grep -q 'Missing character:' main.log; then
+                grep 'Missing character:' main.log
+                echo "::error file=$dir/main.tex::Missing glyphs remain in the PDF"
+                exit 1
+              fi
               echo "::group::TeX diagnostics for $dir"
-              grep -E 'Overfull|Missing character|Warning--I didn.t find' main.log || true
+              grep -E 'Overfull|Underfull|Warning--I didn.t find' main.log || true
               echo "::endgroup::"
             )
             cp "$dir/main.pdf" "$dest"
-            pdfinfo "$dest" | grep -E '^(Pages|Page size|File size):'
-          done < "$GITHUB_WORKSPACE/.news-targets.txt"
+            info="$(pdfinfo "$dest")"
+            printf '%s\\n' "$info" | grep -E '^(Pages|Page size|File size):'
+            printf '%s\\n' "$info" | grep -q 'A3' || { echo "::error file=$dest::PDF page size is not A3"; exit 1; }
+            pdftotext -layout "$dest" - | sed -n '1,10p'
+            pdftotext "$dest" - | grep -q '每日有趣新闻' || { echo "::error file=$dest::Expected title text is missing"; exit 1; }
+          done < "$targets_file"
+          rm -f "$targets_file"
           find outputs -type f -name '*.pdf' -print
-          rm -f "$GITHUB_WORKSPACE/.news-targets.txt"
       - name: Upload PDF artifacts
         uses: actions/upload-artifact@v4
         with:
