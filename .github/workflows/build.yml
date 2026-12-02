@@ -18,6 +18,8 @@ jobs:
     container: texlive/texlive:latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Install fonts, JSON and PDF inspection tools
         run: |
           apt-get update
@@ -29,8 +31,25 @@ jobs:
           set -euo pipefail
           targets_file="$RUNNER_TEMP/news-targets.txt"
           : > "$targets_file"
+
+          latest_daily_dir() {
+            find sources/20?? -type f -name main.tex -printf '%h\\n' |
+              while IFS= read -r dir; do
+                IFS=/ read -r _ year month day <<< "$dir"
+                stamp="$(date -d "$year-$month-$day" +%s)"
+                printf '%s\\t%s\\n' "$stamp" "$dir"
+              done |
+              sort -nr -k1,1 |
+              head -n 1 |
+              cut -f2-
+          }
+
           before="$(jq -r '.before // empty' "$GITHUB_EVENT_PATH")"
           if [[ "$GITHUB_EVENT_NAME" == "push" && "$before" =~ ^[0-9a-f]{40}$ && ! "$before" =~ ^0+$ ]]; then
+            if ! git cat-file -e "$before^{commit}" 2>/dev/null; then
+              echo "::error::Push base commit $before is unavailable; refusing to compile an unrelated fallback issue"
+              exit 1
+            fi
             while IFS= read -r path; do
               [[ -n "$path" ]] || continue
               case "$path" in
@@ -40,7 +59,7 @@ jobs:
                   else
                     dir="$(dirname "$path")"
                   fi
-                  printf '%s\n' "$dir" >> "$targets_file"
+                  printf '%s\\n' "$dir" >> "$targets_file"
                   ;;
                 sources/[0-9][0-9][0-9][0-9]/*/*/*)
                   if [[ "$path" == */figures/* ]]; then
@@ -48,16 +67,16 @@ jobs:
                   else
                     dir="$(dirname "$path")"
                   fi
-                  printf '%s\n' "$dir" >> "$targets_file"
+                  printf '%s\\n' "$dir" >> "$targets_file"
                   ;;
-                template/*)
-                  find sources/20?? -type f -name main.tex -printf '%h\n' | sort | tail -n 1 >> "$targets_file"
+                template/*|.github/workflows/*|AGENTS.md)
+                  latest_daily_dir >> "$targets_file"
                   ;;
               esac
             done < <(git diff --name-only "$before" "$GITHUB_SHA")
           fi
           if [[ ! -s "$targets_file" ]]; then
-            find sources/20?? -type f -name main.tex -printf '%h\n' | sort | tail -n 1 >> "$targets_file"
+            latest_daily_dir >> "$targets_file"
           fi
           sort -u "$targets_file" -o "$targets_file"
           cat "$targets_file"
