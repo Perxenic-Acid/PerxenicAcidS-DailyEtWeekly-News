@@ -45,44 +45,30 @@ jobs:
               cut -f2-
           }
 
-          before="$(jq -r '.before // empty' "$GITHUB_EVENT_PATH")"
-          if [[ "$GITHUB_EVENT_NAME" == "push" && "$before" =~ ^[0-9a-f]{40}$ && ! "$before" =~ ^0+$ ]]; then
-            if ! git cat-file -e "$before^{commit}" 2>/dev/null; then
-              if [[ "$(git rev-parse --is-shallow-repository)" == "true" ]]; then
-                git fetch --unshallow --no-tags origin
+          while IFS= read -r path; do
+            [[ -n "$path" ]] || continue
+            case "$path" in
+              sources/weekly/*/*/*)
+              if [[ "$path" == */figures/* ]]; then
+                dir="$(printf '%s' "$path" | sed -E 's#/figures/.*$##')"
               else
-                git fetch --no-tags origin +refs/heads/master:refs/remotes/origin/master
+                dir="$(dirname "$path")"
               fi
-            fi
-            if ! git cat-file -e "$before^{commit}" 2>/dev/null; then
-              echo "::error::Push base commit $before is still unavailable after fetching master; refusing to compile an unrelated fallback issue"
-              exit 1
-            fi
-            while IFS= read -r path; do
-              [[ -n "$path" ]] || continue
-              case "$path" in
-                sources/weekly/*/*/*)
-                  if [[ "$path" == */figures/* ]]; then
-                    dir="$(printf '%s' "$path" | sed -E 's#/figures/.*$##')"
-                  else
-                    dir="$(dirname "$path")"
-                  fi
-                  printf '%s\n' "$dir" >> "$targets_file"
-                  ;;
-                sources/[0-9][0-9][0-9][0-9]/*/*/*)
-                  if [[ "$path" == */figures/* ]]; then
-                    dir="$(printf '%s' "$path" | sed -E 's#/figures/.*$##')"
-                  else
-                    dir="$(dirname "$path")"
-                  fi
-                  printf '%s\n' "$dir" >> "$targets_file"
-                  ;;
-                template/*|.github/workflows/*|AGENTS.md)
-                  latest_daily_dir >> "$targets_file"
-                  ;;
-              esac
-            done < <(git diff --name-only "$before" "$GITHUB_SHA")
-          fi
+              printf '%s\n' "$dir" >> "$targets_file"
+              ;;
+              sources/[0-9][0-9][0-9][0-9]/*/*/*)
+              if [[ "$path" == */figures/* ]]; then
+                dir="$(printf '%s' "$path" | sed -E 's#/figures/.*$##')"
+              else
+                dir="$(dirname "$path")"
+              fi
+              printf '%s\n' "$dir" >> "$targets_file"
+              ;;
+              template/*|.github/workflows/*|AGENTS.md)
+              latest_daily_dir >> "$targets_file"
+              ;;
+            esac
+          done < <(git diff-tree --root --no-commit-id --name-only -r "$GITHUB_SHA")
           if [[ ! -s "$targets_file" ]]; then
             latest_daily_dir >> "$targets_file"
           fi
