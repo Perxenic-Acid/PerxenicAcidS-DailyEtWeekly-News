@@ -21,7 +21,7 @@ jobs:
       - name: Install fonts
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends fonts-noto-cjk
+          apt-get install -y --no-install-recommends fonts-noto-cjk poppler-utils
           fc-cache -f
       - name: Select changed issue directories
         id: targets
