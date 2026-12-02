@@ -86,16 +86,18 @@ Axios 12月1日报道，安全初创公司 Adronite 称，其使用 Claude Haiku
 \newslead{数学拾趣：一条椭圆曲线的 Sha 群，如何逐个素数地消失？}{数论 · 椭圆曲线 · arXiv:2611.38422 · v1提交：2026年11月28日；12月1日列入 math.NT 新列表}{
 \textbf{定义。} 对椭圆曲线 \(E/\mathbb Q\)，Tate--Shafarevich 群（记作 \(\Sha(E/\mathbb Q)\)）可以理解为一类“局部看起来都有解、整体却没有有理解”的扭曲曲线的集合。更精确地说，
 \[
-\Sha(E/\mathbb Q)=
-\ker\!\left(H^1(\mathbb Q,E)\longrightarrow
-\prod_v H^1(\mathbb Q_v,E)\right),
+\begin{aligned}
+\Sha(E/\mathbb Q)=\ker\!\bigl(&H^1(\mathbb Q,E)\longrightarrow\\
+&\prod_v H^1(\mathbb Q_v,E)\bigr).
+\end{aligned}
 \]
 其中 \(v\) 遍历所有素位与无穷位。它的 \(p\)-主部分 \(\Sha(E/\mathbb Q)[p^\infty]\)，由那些被某个 \(p^n\) 消去的元素组成。研究这个群，是椭圆曲线算术中最难的主题之一；它也出现在 Birch--Swinnerton-Dyer（BSD）猜想对 \(L\)-函数特殊值的预言里。
 
 \textbf{例子。} Xinrui Chang 与 Yuhang Xiao 研究的具体曲线是
 \[
-E:\ y^2=x^3+39x,\qquad
-\operatorname{rank}E(\mathbb Q)=2,\qquad
+E:\ y^2=x^3+39x,\qquad \operatorname{rank}E(\mathbb Q)=2,
+\]
+\[
 \operatorname{End}_{\overline{\mathbb Q}}(E)=\mathbb Z[i].
 \]
 它有复乘（CM），即存在来自高斯整数环 \(\mathbb Z[i]\) 的额外自同态。对 \(p\equiv3\pmod4\)、\(7\le p<30000\)，素数 \(p\) 在 \(\mathbb Q(i)\) 中惰性，曲线在 \(p\) 处有良好超奇异约化；这样的素数一共有 1632 个。论文的计算表覆盖全部 1632 个；作者说明其中最小的 7 个已可由既有 Iwasawa 数据与判据推出，新的计算重点是其余 1625 个。
@@ -108,12 +110,11 @@ A_+=[T^2]L_p^+(E,T).
 \]
 论文给出一个判据：若 \(A_+\) 是 \(p\)-进单位（即模 \(p\) 不为零），便可推出 \(\Sha(E/\mathbb Q)[p^\infty]=0\)。关键计算把 \(A_+\bmod p\) 化为有限个模形式符号的精确求和：
 \[
-A_+\equiv-
-\sum_{a\in(\mathbb Z/p^2\mathbb Z)^\times}
-\left[\frac a{p^2}\right]^+
-\binom{k(a)}2
-\pmod p,\quad
-a^{p-1}\equiv(1+p)^{k(a)}\pmod{p^2}.
+\begin{aligned}
+A_+&\equiv-\sum_{a\in(\mathbb Z/p^2\mathbb Z)^\times}c_a\pmod p,\\
+c_a&=\left[\frac a{p^2}\right]^+\binom{k(a)}2,\\
+a^{p-1}&\equiv(1+p)^{k(a)}\pmod{p^2}.
+\end{aligned}
 \]
 这里的 \([a/p^2]^+\) 是正号模形式符号，\(k(a)\) 是由模 \(p^2\) 的离散对数确定的整数。作者用 104832 个 Manin 符号构造精确整数表，再对每个 \(p\) 计算；全范围在单核上约耗时 67 分钟。附表的 1632 个 \(A_+\bmod p\) 余数全部非零，于是判据适用。数据说明同时提醒，\(A_+\) 的具体余数会随圆分生成元的归一化改变，但其是否为零不变；定理真正使用的是非零性，而不是某个固定余数值。
 
@@ -160,7 +161,7 @@ a^{p-1}\equiv(1+p)^{k(a)}\pmod{p^2}.
 Rust／C++ 栏目检查了官方发布与仓库公告；Rust 1.100.1 的公告日期为 11 月 27 日，超出本期窗口，未发现值得单独刊登的新稳定版发布。物理方面选取 11 月 30 日发表的 WSe$_2$ 单层材料激子研究；化学栏目未找到本窗口内具有明确增量、且能核对原始论文的成果。航天、Linux 安全、AI、文化与公共卫生条目均按可核实材料编排，不为填满版面而增加低质量短讯。\cite{RustReleaseIndex2026}
 
 \renewcommand{\refname}{参考资料}
-\begingroup\footnotesize\sloppy
+\begingroup\footnotesize\sloppy\setlength{\emergencystretch}{2em}
 \bibliographystyle{plain}
 \bibliography{refs}
 \endgroup
