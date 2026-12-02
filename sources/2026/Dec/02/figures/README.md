@@ -1,10 +1,11 @@
-# Figure assets for issue 050 (2026-12-02)
+# Figure assets — 2026-12-02, issue 050
 
-All four files in this directory are original vector-PDF diagrams drawn by the editorial desk from the cited public facts and definitions. They are not news photographs, satellite photographs, screenshots, or AI-generated depictions.
+All figures are editorially prepared vector assets or source diagrams. No AI-generated scene is presented as a news photograph, and no third-party press photograph is redistributed without a reuse licence.
 
-- `pmi_compare.pdf`: NBS November 2026 manufacturing PMI 49.4 and RatingDog/S&P Global PMI 51.6; threshold 50. Sources and survey distinction are stated in the caption in main.tex.
-- `ksmbd_chain.pdf`: high-level conceptual diagram of the four-flaw chain described by Adronite to Axios. It intentionally omits exploit details and does not claim independent reproduction.
-- `heawood_incidence.pdf`: Fano-plane incidence graph for the Heawood graph; point-line incidences and the two-turn opening are based on arXiv:2611.38026v1.
-- `tiangang_orbit.pdf`: not-to-scale schematic of three navigation-enhancement satellites; the approximate 1,100 km altitude is attributed to the cited Jiangsu report.
+- pmi_compare.pdf: vector chart comparing the NBS manufacturing PMI and the RatingDog/S&P Global survey. The two samples and methods differ; the chart labels both and marks the 50-point threshold.
+- korea_exports.tex: original TikZ stacked-bar chart of November 2026 Korean exports, compiled by XeLaTeX. It separates semiconductor exports from other exports; imports and the trade surplus are shown as independent indicators.
+- ksmbd_chain.pdf: original conceptual diagram of the reported four-bug Linux ksmbd attack chain; it is an explanatory schematic, not a reproduction of a vulnerability exploit.
+- kl_base_pairing.tex: original TikZ diagram mapping binary digit pairs to base-4 digits and contrasting pair-respecting with unrestricted KL strategies. It is conceptual, not a data plot or a figure copied from the preprint.
+- tiangang_orbit.pdf: original orbit/coverage schematic based on the reported approximately 1,100 km orbit; it is not a satellite photograph.
 
-No third-party photographs are redistributed. Reuters photographs and National Museum exhibition photographs were not used because a reusable licence was not verified.
+The two .tex figures are source assets included with input and compiled in the GitHub Actions XeLaTeX environment. The PDF diagrams are stored alongside the source and included with includegraphics. Captions in main.tex record dates, sources, units and data scope.

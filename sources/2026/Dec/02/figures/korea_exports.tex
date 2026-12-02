@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=0.052cm,y=0.68cm,font=\scriptsize]
+\draw[->,newsgray] (0,0) -- (132,0);
+\foreach \x in {0,30,60,90,120} {
+  \draw[newsgray] (\x,0) -- (\x,-0.08);
+  \node[below] at (\x,-0.08) {\x};
+}
+\fill[newsblue] (0,0.42) rectangle (62.98,1.08);
+\fill[newsgray] (62.98,0.42) rectangle (121.639,1.08);
+\node[white] at (31.49,0.75) {半导体 62.98};
+\node[white] at (92.31,0.75) {其他出口 58.66};
+\node[right] at (123,0.75) {121.64};
+\node[anchor=west] at (0,1.38) {出口构成};
+\node[anchor=west] at (0,-0.78) {进口 73.03};
+\node[anchor=west] at (40,-0.78) {顺差 48.61};
+\node[anchor=west] at (80,-0.78) {半导体占比 51.8\%};
+\node[anchor=west] at (0,-1.38) {1—11月累计出口 1051.84};
+\end{tikzpicture}
