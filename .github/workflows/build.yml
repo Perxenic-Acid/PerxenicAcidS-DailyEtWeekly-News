@@ -34,12 +34,12 @@ jobs:
           targets_file="$(mktemp)"
 
           latest_daily_dir() {
-            find sources/20?? -type f -name main.tex -printf '%h\\n' |
+            find sources/20?? -type f -name main.tex -printf '%h\n' |
               while IFS= read -r dir; do
                 IFS=/ read -r _ year month day <<< "$dir"
                 [[ "$year" =~ ^[0-9]{4}$ && "$day" =~ ^[0-9]{2}$ ]] || continue
                 stamp="$(date -d "$month $day, $year" +%s 2>/dev/null)" || continue
-                printf '%s\\t%s\\n' "$stamp" "$dir"
+                printf '%s\t%s\n' "$stamp" "$dir"
               done |
               sort -nr -k1,1 |
               head -n 1 |
@@ -55,7 +55,7 @@ jobs:
                 else
                   dir="$(dirname "$path")"
                 fi
-                printf '%s\\n' "$dir" >> "$targets_file"
+                printf '%s\n' "$dir" >> "$targets_file"
                 ;;
               sources/[0-9][0-9][0-9][0-9]/*/*/*)
                 if [[ "$path" == */figures/* ]]; then
@@ -63,7 +63,7 @@ jobs:
                 else
                   dir="$(dirname "$path")"
                 fi
-                printf '%s\\n' "$dir" >> "$targets_file"
+                printf '%s\n' "$dir" >> "$targets_file"
                 ;;
               template/*|.github/workflows/*|AGENTS.md)
                 latest_daily_dir >> "$targets_file"
@@ -91,7 +91,7 @@ jobs:
             (
               cd "$dir"
               xelatex -interaction=nonstopmode -halt-on-error main.tex
-              if grep -Fq '\\citation{' main.aux; then
+              if grep -Fq '\citation{' main.aux; then
                 if [[ ! -f refs.bib ]]; then
                   echo "::error file=$dir/main.tex::Missing refs.bib for cited document" >&2
                   exit 1
@@ -117,8 +117,8 @@ jobs:
             )
             cp "$dir/main.pdf" "$dest"
             info="$(pdfinfo "$dest")"
-            printf '%s\\n' "$info" | grep -E '^(Pages|Page size|File size):'
-            printf '%s\\n' "$info" | grep -q 'A3' || { echo "::error file=$dest::PDF page size is not A3"; exit 1; }
+            printf '%s\n' "$info" | grep -E '^(Pages|Page size|File size):'
+            printf '%s\n' "$info" | grep -q 'A3' || { echo "::error file=$dest::PDF page size is not A3"; exit 1; }
             pdftotext -layout "$dest" - | sed -n '1,10p'
             pdftotext "$dest" - | grep -q '每日有趣新闻' || { echo "::error file=$dest::Expected title text is missing"; exit 1; }
           done < "$targets_file"
