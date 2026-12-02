@@ -47,7 +47,10 @@ jobs:
           before="$(jq -r '.before // empty' "$GITHUB_EVENT_PATH")"
           if [[ "$GITHUB_EVENT_NAME" == "push" && "$before" =~ ^[0-9a-f]{40}$ && ! "$before" =~ ^0+$ ]]; then
             if ! git cat-file -e "$before^{commit}" 2>/dev/null; then
-              echo "::error::Push base commit $before is unavailable; refusing to compile an unrelated fallback issue"
+              git fetch --no-tags origin +refs/heads/master:refs/remotes/origin/master
+            fi
+            if ! git cat-file -e "$before^{commit}" 2>/dev/null; then
+              echo "::error::Push base commit $before is still unavailable after fetching master; refusing to compile an unrelated fallback issue"
               exit 1
             fi
             while IFS= read -r path; do
