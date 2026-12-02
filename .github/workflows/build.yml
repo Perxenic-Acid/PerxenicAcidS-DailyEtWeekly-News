@@ -33,11 +33,11 @@ jobs:
           : > "$targets_file"
 
           latest_daily_dir() {
-            find sources/20?? -type f -name main.tex -printf '%h\\n' |
+            find sources/20?? -type f -name main.tex -printf '%h\n' |
               while IFS= read -r dir; do
                 IFS=/ read -r _ year month day <<< "$dir"
                 stamp="$(date -d "$year-$month-$day" +%s)"
-                printf '%s\\t%s\\n' "$stamp" "$dir"
+                printf '%s\t%s\n' "$stamp" "$dir"
               done |
               sort -nr -k1,1 |
               head -n 1 |
@@ -59,7 +59,7 @@ jobs:
                   else
                     dir="$(dirname "$path")"
                   fi
-                  printf '%s\\n' "$dir" >> "$targets_file"
+                  printf '%s\n' "$dir" >> "$targets_file"
                   ;;
                 sources/[0-9][0-9][0-9][0-9]/*/*/*)
                   if [[ "$path" == */figures/* ]]; then
@@ -67,7 +67,7 @@ jobs:
                   else
                     dir="$(dirname "$path")"
                   fi
-                  printf '%s\\n' "$dir" >> "$targets_file"
+                  printf '%s\n' "$dir" >> "$targets_file"
                   ;;
                 template/*|.github/workflows/*|AGENTS.md)
                   latest_daily_dir >> "$targets_file"
