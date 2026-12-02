@@ -1,0 +1,31 @@
+\begingroup
+\begin{tikzpicture}[
+  >=Stealth,
+  every node/.style={align=center,font=\scriptsize,rounded corners,draw,inner sep=4pt,text=black},
+]
+\node[draw=newsblue,fill=newsblue!7,text width=6.6cm] (curve) at (0,0)
+  {$E:y^2=x^3+39x$\\rank $2$, complex multiplication by $\mathbb Z[i]$};
+\node[draw=newsgray,fill=newsgray!8,text width=6.6cm] (allp) at (0,-1.05)
+  {Primes $p<30000$: $3245=1632+1610+3$};
+\node[draw=newsblue,fill=newsblue!6,text width=3.0cm] (super) at (-1.8,-2.35)
+  {1632 good supersingular primes\\$p\equiv3\pmod4,\ 7\le p<30000$};
+\node[draw=newsgray,fill=newsgray!8,text width=3.0cm] (other) at (1.8,-2.35)
+  {1610 ordinary primes\\plus bad primes $2,3,13$};
+\node[draw=newsblue,fill=newsblue!6,text width=3.0cm] (calc) at (-1.8,-3.85)
+  {Pollack--Rubin signed main conjecture\\+ exact modular-symbol sum\\$A_+\bmod p\ne0$};
+\node[draw=newsgray,fill=newsgray!8,text width=3.0cm] (prior) at (1.8,-3.85)
+  {Published ordinary-prime results\\Banwait preprint at $p=17$\\descent at bad primes};
+\node[draw=newsblue,fill=newsblue!8,text width=6.6cm] (result) at (0,-5.25)
+  {$\Sha(E/\mathbb Q)[p^\infty]=0$ for each $p<30000$\\(combined Theorem B, for this one curve)};
+\node[draw=newsgray,fill=newsgray!8,text width=6.6cm] (limit) at (0,-6.35)
+  {No proof of finiteness of the full $\Sha$ group\\or of the rank-two BSD formula};
+\draw[->,thick,newsblue] (curve) -- (allp);
+\draw[->,thick,newsblue] (allp.south) -- (super.north);
+\draw[->,thick,newsgray] (allp.south) -- (other.north);
+\draw[->,thick,newsblue] (super) -- (calc);
+\draw[->,thick,newsgray] (other) -- (prior);
+\draw[->,thick,newsblue] (calc.south) -- (result.north west);
+\draw[->,thick,newsgray] (prior.south) -- (result.north east);
+\draw[->,thick,newsgray] (result) -- (limit);
+\end{tikzpicture}
+\endgroup

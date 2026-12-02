@@ -11,7 +11,7 @@
 \setlength{\emergencystretch}{1.5em}
 \clubpenalty=10000
 \widowpenalty=10000
-\newcommand{\newslead}[3]{\par\medskip{\Large\bfseries\color{newsblue}#1\par}\vspace{1mm}{\footnotesize\color{newsgray}#2\par}\smallskip #3\par\medskip{\color{newsgray}\rule{\linewidth}{0.4pt}}\par}
+\newcommand{\newslead}[3]{\par\medskip{\Large\bfseries\color{newsblue}#1\par}\vspace{1mm}{\footnotesize\color{newsgray}#2\par}\smallskip{\color{black}#3}\par\medskip{\color{newsgray}\rule{\linewidth}{0.4pt}}\par}
 \newcommand{\figcap}[1]{\par\smallskip{\footnotesize\color{newsgray}#1\par}\smallskip}
 \begin{document}
 \begin{documents}
@@ -82,23 +82,52 @@ Axios 12月1日报道，安全初创公司 Adronite 称，其使用 Claude Haiku
 
 这并不等于已经制成高效率商用单层 LED：摘要给出的量子产率与特定材料、掺杂和测量条件相关，器件寿命、稳定性、可重复性及大面积制备仍是另外的问题。本刊核对了 APS 的摘要、作者、接收与发表日期；全文受订阅权限限制，未能独立检查全部实验细节，因此不进一步推断具体器件性能。\cite{PRLWSe22026}}
 
-\newslead{数学拾趣：同一个实数，随机性为何会随进制改变？}{算法随机性 · arXiv:2611.39150 · v1提交：2026年11月28日（12月1日新列表；超出本期48小时窗）}{
-\textbf{定义。} Kolmogorov--Loveland（KL）随机性把“随机”表述为一种对赌策略无法获利的性质：策略可以根据已经读到的位，决定下一次读取哪个尚未读取的位置，不必从左向右逐位扫描；若任何可计算的公平策略都无法让资本无界增长，序列便是KL随机。这里采用作者明确给出的全可计算策略定义，即扫描规则必须对每个有限读取历史都给出下一位位置。作者指出，在二进制下它与允许部分可计算策略的定义等价，但本文不把这一等价推广到四进制。KL随机性与以有效零测集检验定义的Martin--Löf（ML）随机性并非同一个概念。
-
-\textbf{例子。} 设同一个实数的二进制展开为 \(X=x_0x_1x_2\cdots\)。把相邻两位合并，就得到四进制数字
+\newslead{数学拾趣：一条椭圆曲线的 Sha 群，如何逐个素数地消失？}{数论 · 椭圆曲线 · arXiv:2611.38422 · v1提交：2026年11月28日；12月1日列入 math.NT 新列表}{
+\textbf{定义。} 对椭圆曲线 \(E/\mathbb Q\)，Tate--Shafarevich 群（记作 \(\Sha(E/\mathbb Q)\)）可以理解为一类“局部看起来都有解、整体却没有有理解”的扭曲曲线的集合。更精确地说，
 \[
-w_n=2x_{2n}+x_{2n+1}\in\{0,1,2,3\}.
+\Sha(E/\mathbb Q)=
+\ker\!\left(H^1(\mathbb Q,E)\longrightarrow
+\prod_v H^1(\mathbb Q_v,E)\right),
 \]
-四进制策略每次读取一个 \(w_n\)，换回二进制语言，就是连续读完一对相邻位；论文称这类策略为“成对约束”（pair-respecting）。但不受约束的二进制KL策略可以根据已读结果，在偶数位和奇数位之间跳跃，策略空间更大。记\(\mathrm{KLR}_b\)为在\(b\)进制表示下KL随机的实数集合。作者证明，存在某个实数，其四进制展开是KL随机，二进制展开却不是；反过来，二进制KL随机蕴含四进制KL随机。因此，\(\mathrm{KLR}_2\subsetneq\mathrm{KLR}_4\)。\cite{KLRArxiv2026}
+其中 \(v\) 遍历所有素位与无穷位。它的 \(p\)-主部分 \(\Sha(E/\mathbb Q)[p^\infty]\)，由那些被某个 \(p^n\) 消去的元素组成。研究这个群，是椭圆曲线算术中最难的主题之一；它也出现在 Birch--Swinnerton-Dyer（BSD）猜想对 \(L\)-函数特殊值的预言里。
 
-\textbf{困难与方法。} 关键不是把两位写成一位，而是两种进制允许的“读取顺序”并不等价。论文利用既有的KL随机性分离结果与偶、奇位子序列结构，构造一个对所有成对约束策略都无法获利、却能被更自由的二进制策略击败的序列。作者还声称构造出一个KL随机但非ML随机、且可由第五次图灵跳 \(0^{(5)}\) 计算的序列，并证明只有可计算集合才是KL随机性的低集合。
+\textbf{例子。} Xinrui Chang 与 Yuhang Xiao 研究的具体曲线是
+\[
+E:\ y^2=x^3+39x,\qquad
+\operatorname{rank}E(\mathbb Q)=2,\qquad
+\operatorname{End}_{\overline{\mathbb Q}}(E)=\mathbb Z[i].
+\]
+它有复乘（CM），即存在来自高斯整数环 \(\mathbb Z[i]\) 的额外自同态。对 \(p\equiv3\pmod4\)、\(7\le p<30000\)，素数 \(p\) 在 \(\mathbb Q(i)\) 中惰性，曲线在 \(p\) 处有良好超奇异约化；这样的素数一共有 1632 个。论文的核心新结果，正是逐一处理这 1632 个素数。
 
-\textbf{验证状态。} 论文v1于11月28日提交，出现在12月1日的arXiv新列表中；列表发布日期不等于论文提交日期，因此它不属于本期严格48小时内的新提交。它仍是预印本，未找到期刊发表或同行评议记录。作者称定理1.1、定理1.4、推论1.3及定理1.6中用于低集合结论的部分已用Lean 4与Mathlib形式化；公开仓库在提交4fbf830上有两项GitHub Actions构建／测试通过。本刊核对了论文、代码范围说明与CI记录，但未自行重跑Lean构建或审计全部依赖；形式化覆盖的是明确列出的结果，并非整篇论文。\cite{KLRArxiv2026,KLRRepo2026,KLRRepoCI2026}
+\textbf{困难。} 秩为 2 时，BSD 猜想涉及 \(L''(E,1)\)、实周期、Néron--Tate 调节子、Tamagawa 数与 \(\Sha\) 的关系。但对这条曲线，作者并没有证明整个 \(\Sha(E/\mathbb Q)\) 有限，也没有证明秩二 BSD 公式。能严格处理的是每一个指定素数的 \(p\)-主部分；“所有小于 30000 的 \(p\)-主部分都消失”仍不等于“整个 \(\Sha\) 已经有限”。
+
+\textbf{方法。} 在超奇异素数上，作者使用 Pollack--Rubin 已发表的带符号主猜想，以及正号 \(p\)-进 \(L\)-函数 \(L_p^+(E,T)\)。由于曲线秩为 2，\(T^2\) 整除该函数；令
+\[
+A_+=[T^2]L_p^+(E,T).
+\]
+论文给出一个判据：若 \(A_+\) 是 \(p\)-进单位（即模 \(p\) 不为零），便可推出 \(\Sha(E/\mathbb Q)[p^\infty]=0\)。关键计算把 \(A_+\bmod p\) 化为有限个模形式符号的精确求和：
+\[
+A_+\equiv-
+\sum_{a\in(\mathbb Z/p^2\mathbb Z)^\times}
+\left[\frac a{p^2}\right]^+
+\binom{k(a)}2
+\pmod p,\quad
+a^{p-1}\equiv(1+p)^{k(a)}\pmod{p^2}.
+\]
+这里的 \([a/p^2]^+\) 是正号模形式符号，\(k(a)\) 是由模 \(p^2\) 的离散对数确定的整数。作者用 104832 个 Manin 符号构造精确整数表，再对每个 \(p\) 计算；全范围在单核上约耗时 67 分钟。1632 个余数全部非零，于是判据适用。
+
+\textbf{作者主张的范围。} 论文的定理 A 是上述 1632 个良好超奇异素数上的新结果。定理 B 则把它与普通素数上的既有定理、\(p=17\) 的另一篇预印本，以及坏素数 \(2,3,13\) 的下降法合并，声称对这条曲线的每个 \(p<30000\) 都有 \(\Sha(E/\mathbb Q)[p^\infty]=0\)。因此不能把定理 B 的全部范围都算作本文新证明，也不能把它推广到其他椭圆曲线。
+
+\textbf{验证与证据边界。} 论文附有 1632 行数据表；程序使用 SageMath 10.9、eclib、C++17、Python 与 PARI/GP。作者还提供一条不依赖 eclib 模块表的独立样本重建路径：对预先抽取的 20 个素数重新构造 Manin 表，并检查 8520 个尖点积分。我们核对了论文、数据说明和复算指南，但没有在本刊环境中重跑完整 67 分钟计算。另一个醒目的数值现象是 \(A_+\equiv-2d_p\pmod p\) 在 1632 个素数上全部成立；作者明确说明，这只是超奇异 \(p\)-进 BSD 猜想的数值证据，不参与定理 A 的证明。
+
+作者在论文末尾披露，程序、计算、交叉检查和首份完整文稿大量使用了生成式 AI 工具，并声明由作者承担全部责任。这是研究生产流程的自述，不等于独立复核。该文目前是 arXiv 预印本，未确认同行评议或期刊发表；arXiv 元数据记载 v1 于 11 月 28 日提交，第三方新列表将其列入 12 月 1 日批次，两个日期不应混为一谈。\cite{ChangXiaoArxiv2026,ChangXiaoData2026,ChangXiaoCode2026,ArXaneMathNT20261201}
 }
 
 \begin{center}
-\resizebox{.96\linewidth}{!}{\input{figures/kl_base_pairing.tex}}
-\figcap{图4｜二进制相邻位与四进制位的对应，以及两类KL策略的读取限制。编辑部原创概念示意图，不表示论文中的具体随机序列。}
+\begingroup
+\resizebox{.96\linewidth}{!}{\input{figures/sha_proof_flow.tex}}
+\endgroup
+\figcap{图4｜论文定理 A、B 的证明依赖关系。超奇异分支的精确计算是本文新增部分；普通素数与坏素数分支主要依赖既有结果、另一篇预印本和下降法。示意图不表示 BSD 猜想已被证明。}
 \end{center}
 
 \newsitem{力箭一号遥十七“一箭三星”，天罡系统三颗卫星进入约1100公里轨道}{航天 · 中国 · 发射：2026年12月1日09:49（北京时间）}{
@@ -123,15 +152,16 @@ w_n=2x_{2n}+x_{2n+1}\in\{0,1,2,3\}.
 治疗覆盖与预防服务的资金结构并不相同：维持抗病毒治疗并不能自动弥补PrEP、检测、社区外展和安全套项目的缺口。UNAIDS称，2025年近900万人仍无法获得治疗，社区主导服务机构又是国际资金收缩时最先受冲击的群体。这里的资源缺口并非单纯的药物研发问题，而是支付能力、服务网络与权利保障共同决定的可及性问题。\cite{UNAIDSWAD2026}}
 
 \section*{编辑部检索札记}
-本期观察窗口为2026年11月30日09:30至12月2日09:30（北京时间）。时政外交、战争与经济数据采用官方材料和不同立场媒体交叉核对；军方或政府对攻击目标、外交意图的说明均按来源归属呈现，不把单方说法写成独立事实。
+本期观察窗口为 2026 年 11 月 30 日 09:30 至 12 月 2 日 09:30（北京时间）。时政外交、战争与经济数据采用官方材料及不同立场媒体交叉核对；军方或政府对攻击目标、外交意图的说明均按来源归属呈现，不把单方说法写成独立事实。
 
-数学方面检查了arXiv的数论、代数、代数几何、几何拓扑、组合、逻辑与概率栏目，以及Lean／mathlib相关项目。截至检索时可见的arXiv新列表中，若干论文的v1实际提交日期落在11月24日至28日；本刊不把列表日期冒充提交日期。当前可见批次未发现提交日期在11月30日至12月2日、且通过本刊筛选的数学预印本。数学拾趣选取的KL随机性论文v1提交于11月28日，明确作为近期专题而非48小时内新成果；作者主张、Lean形式化范围、公开CI与同行评议状态均已分别标注。另一篇声称证明黎曼猜想的预印本提交于11月27日，未见独立验证或同行评议证据，故不报道为数学突破。\cite{RHClaimArxiv2026,KLRArxiv2026,KLRRepoCI2026}
+数学方面检查了 arXiv 12 月 1 日新列表中的数论、组合、逻辑与概率条目，并检索 Lean／mathlib 相关项目。选入的 2611.38422 在 arXiv 元数据中的 v1 提交日期为 11 月 28 日；第三方新列表于 12 月 1 日将其列为新稿，因此正文分别标注版本日期与列表日期。我们核对了作者的定理陈述、1632 行附属数据说明及计算复现指南，但没有执行完整计算；同行评议状态未确认。另有作者自称证明黎曼猜想的预印本 2611.38136，尚无独立验证或同行评议证据，本刊不将其报道为数学突破。Lean／mathlib 方面未发现本窗口内适合单独刊登、且完成必要核验的新增成果。\cite{ChangXiaoArxiv2026,ChangXiaoData2026,ChangXiaoCode2026,ArXaneMathNT20261201,RHClaimArxiv2026}
 
-Rust／C++栏目检查了官方发布与仓库公告；Rust 1.100.1的公告日期为11月27日，超出本期窗口，未发现值得单独刊登的新稳定版发布。\cite{RustReleaseIndex2026}物理方面选取11月30日发表的WSe\(_2\)单层材料激子研究；化学栏目未找到在本窗口内具有明确增量且能核对原始论文的成果。航天、Linux安全、AI、文化与公共卫生条目均按可核实材料编排，不为填满版面而增加低质量短讯。
+Rust／C++ 栏目检查了官方发布与仓库公告；Rust 1.100.1 的公告日期为 11 月 27 日，超出本期窗口，未发现值得单独刊登的新稳定版发布。物理方面选取 11 月 30 日发表的 WSe$_2$ 单层材料激子研究；化学栏目未找到本窗口内具有明确增量、且能核对原始论文的成果。航天、Linux 安全、AI、文化与公共卫生条目均按可核实材料编排，不为填满版面而增加低质量短讯。\cite{RustReleaseIndex2026}
 
-\end{documents}
 \renewcommand{\refname}{参考资料}
-\small
+\begingroup\footnotesize\sloppy
 \bibliographystyle{plain}
 \bibliography{refs}
+\endgroup
+\end{documents}
 \end{document}
