@@ -1,0 +1,54 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{template}
+\usepackage{amsmath,amssymb,tikz}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.12}
+\SetKeys{date={2026年12月13日},vol={061},title={每日有趣新闻},author={编辑部},note={短刊｜本期区分小行星样品中的实测化合物、生命起源的解释，以及尚未证实的推论。}}
+\begin{document}
+\begin{documents}
+\newsitem{本努样品里找到了三磷酸，但没有找到 ATP}{科学主稿｜太阳系化学｜12月11日研究与发布}{
+NASA 的 OSIRIS-REx 任务把小行星本努的岩屑带回地球。12月11日，NASA 介绍了《自然·天文学》同日发表的新研究：分析人员在样品中识别出三磷酸，一种由三个磷酸单元通过氧相连的无机分子。同月2日发表于《自然》的另一项研究则报告了另一类信号：磷通过氧连到有机分子上，形成磷酸酯。两篇研究找的是不同的键，不能合成一句「科学家找到了 ATP」。\cite{NASA,Naraoka,Hirakawa}
+
+关键在于分子的连接方式。发现含磷盐，只能说明材料中有一种磷的来源；在同一批样品中发现有机物，也只能说明另一类原料存在。磷酸酯把这两类成分在分子尺度上联系起来，它有碳通过氧连接磷的键。三磷酸则展示了另一件事：好几个含磷单元可以连成一条短链。这两种结构分别对应现代生物分子中两类不同的连接，但样品不必曾有生物才能形成它们。\cite{NASA,Hirakawa}
+
+\begin{center}
+\begin{tikzpicture}[x=.85cm,y=.85cm, every node/.style={font=\small}]
+\node[anchor=east] at (0,0) {磷酸酯};
+\node[anchor=east] at (0,-.80) {三磷酸};
+\node[anchor=west,text=newsblue] at (.18,0) {$\mathrm{C-O-P}$};
+\node[anchor=west,text=newsblue] at (.18,-.80) {$\mathrm{P-O-P-O-P}$};
+\end{tikzpicture}
+\par\footnotesize\color{newsgray}编辑部键连示意：略去周围原子、电荷和键级，不是完整结构式。
+\end{center}
+
+ATP 本身的结构要求更严格。腺嘌呤要连到核糖上形成腺苷，再由核糖的羟基连上三磷酸链。此前已在本努样品中识别到腺嘌呤和核糖；现在又见到三磷酸。意思是三种构件分别有观测证据，不是所有构件已连成同一个分子，更不是发现了细胞或代谢。同理，看见碳、氧、磷组成的局部键连，也不能据此把样品里的化合物叫作 DNA 或 RNA。\cite{NASA}
+
+在《自然》的研究中，研究者分析的是碎屑的提取液，通过液相色谱与高分辨率质谱寻找不同化合物的信号。色谱先让成分在不同时间出峰，质谱再测离子的质荷比；这类证据能约束哪些结构可能存在，却不是对当年母体中每一步反应的直接观察。另一组研究者是在分析中发现对应多聚磷酸的信号，再做实验室验证。两条证据线合在一起，提高了某些磷化学步骤在非生物环境中可发生的可信度；它们还不能给出一条从小行星原料通到早期地球生命的完整路线。\cite{NASA,Naraoka,Hirakawa}
+
+这项结果的意义不只是「宇宙里也有磷」。返回样品使研究者能追问：无机和有机原料在小天体上究竟只是共存，还是已经形成了一部分关键键？本努给出的答案是后者至少有直接样品证据。接下来的问题是这些分子在母体中何时、何处、怎样形成，以及它们能否在相关环境中保存或继续反应。那需要新的证据，不能由结构相似性补全。\cite{Hirakawa,NASA}
+}
+\end{documents}
+\clearpage
+\begin{multicols}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newsitem{局部一个生成元，为什么拼不成全局一个？}{数学拾趣｜交换代数｜arXiv 预印本 v1}{
+给定 \(R\)-模 \(M\)，Dilworth 数考察它的所有子模 \(N\subseteq M\) 所需最少生成元数的上确界。也可以先在各极大理想处局部化，分别算这个数，再取上确界。两种操作问的不同：局部可以在每一处换生成元，全局却只能选同一组元素。\cite{Dilworth}
+
+秩一的典型障碍来自非主理想。设 \(A\) 是 Dedekind 整环，\(I\) 是一个非零非主理想。每个极大理想处的局部环是离散赋值环，局部化后的 \(I\) 是主理想，其每个子模也能由至多一个元素生成。但如果 \(I\) 全局能由一个元素生成，它就会是主理想，矛盾。这不是少看了某一个极大理想，而是局部生成元不必能拼成同一个全局生成元。\cite{Dilworth}
+
+Dmitry Kudryakov 在预印本中给出了一个更强的分类：对非零有限生成模，若除去零化子所得的环是连通的 Noether 环，作者证明严格差距恰发生于非唯一分解的 Dedekind 整环上的投射模；全局数比局部数恰大一。上述秩一例子解释了差距从何而来，不代替一般定理的证明；本刊核对了定义与作者的结论，未独立复核全篇证明。\cite{Dilworth}
+}
+\columnbreak
+\newsitem{要素市场化试点：区分工作安排与实施成效}{政策简报｜12月11日会议，12月12日刊载}{
+据新华社通稿，国务院常务会议12月11日听取要素市场化配置综合改革试点进展汇报，并部署落实中央经济工作会议有关决策。通稿记录的是会议议程和政策方向，不是一份比较试点前后效果的评估报告。\cite{Gov}
+
+后续可对照两类材料：地方实际出台的交易、准入和配套规则，以及规则生效后能否观察到成本、交易参与和资源流向的变化。会议确认了事项进入执行议程；判断执行进度和结果仍需地方文件与数据。
+}
+\renewcommand{\refname}{参考资料}
+\begingroup\footnotesize\sloppy
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+\end{multicols}
+\end{document}
