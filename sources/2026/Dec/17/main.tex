@@ -1,0 +1,60 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{template}
+\usepackage{amsmath,amssymb,tikz}
+\SetKeys{date={2026年12月17日},vol={065},title={每日有趣新闻},author={编辑部},note={短刊｜观察窗口：12月15日至17日早间（北京时间）。}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{documents}
+\newsitem{无理数频率如何进入有限计算？}{数学拾趣｜12月16日 arXiv 新列表}{
+姜凯等四位作者研究几乎 Mathieu 算子的数值计算，提出准周期边界条件，以避免把无理频率直接替换成有理数所引入的误差。\cite{amo}
+
+一个典型的离散模型为
+\[
+(Hu)_n=u_{n+1}+u_{n-1}
++2\lambda\cos(2\pi n\alpha+\theta)u_n.
+\]
+这里 $n$ 为整数格点，$\lambda$ 控制势场强度，$\theta$ 为初相位，$\alpha$ 为无理频率。虽然余弦函数本身具有周期，沿整数格点采样后得到的势场却没有整数周期。
+
+若把 $\alpha$ 换成既约分数 $p/q$，势场便以 $q$ 为周期。这个替换方便使用有限周期边界，但改变了原模型。尤其在需要研究远距离传播或精细谱结构时，小的频率误差也可能累积成显著的相位差。
+
+例如，取 $\alpha=\sqrt{2}-1$，以 $2/5$ 近似。在第 $n$ 个格点，两种模型的未折叠相位差为 $2\pi n(\alpha-2/5)$。这说明频率近似精度与模拟长度不能完全独立选择。
+
+作者提出从圆周上的无理旋转轨道出发，用有限轨道中相位相近的点插值重建外部边界值。其目标是保留原始无理频率，而不是强制构造一个周期晶格。
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\draw[gray] (0,0) circle (1.5);
+\foreach \n in {0,...,9}{
+\pgfmathsetmacro{\a}{360*\n*(sqrt(2)-1)}
+\fill[newsblue] (\a:1.5) circle (1.6pt);
+\node[font=\scriptsize] at (\a:1.76) {\n};
+}
+\end{tikzpicture}
+\par{\footnotesize 图1：编辑原创，2026年12月17日。无理旋转的前十个采样点，频率为 $\sqrt{2}-1$；非论文实验图。}
+\end{center}
+
+有限轨道的点虽然不会严格重复，但随着采样数量增加，可以逐渐覆盖圆周。覆盖是否均匀，以及外部相位与内部采样点的距离，都会影响插值的效果。这与直接选取一个有理近似的分母作为计算规模是不同的思路。
+
+作者报告其方法在临界谱的分形尺度估计、局域态与扩展态计算以及长时间动力学模拟中取得较稳定的结果。这里的稳定性是作者报告的数值表现，并不意味着有限计算可以精确给出无限算子的全部谱。
+
+本刊核查原始摘要，未复现数值实验或核验同行评议状态。上述相位差及圆周轨道为编辑独立构造的解释性例子。}
+\end{documents}
+\clearpage
+\begin{multicols}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newsitem{道路网络中的电阻距离}{组合数学与优化｜12月16日新稿}{
+Yifei Sun 提出一种面向出发地与目的地需求的连续 Kirchhoff 指标，用于评估道路网络改变的影响。\cite{road} 与仅将交叉口作为顶点的模型不同，作者允许出行端点位于道路内部，并以电阻网络描述连接关系。
+
+电阻距离考虑所有可用通路，而非只取最短路径。例如两条电阻均为 $R$ 的并联通路，其等效电阻为 $R/2$；移除一条后变为 $R$。这能体现备用通路的价值，但不能直接等同于真实拥堵时间。作者利用 Laplacian 矩阵及低秩更新计算道路干预的影响，适用范围为有限、连通、无向的线性电阻网络。本刊未独立验证推导及评审状态。}
+\columnbreak
+\newsitem{小鹰星云为何发光？}{天文｜NASA 每日天文图片，12月16日}{
+NASA 当日栏目介绍金牛座分子云中的 LBN 777，又称小鹰星云。\cite{nebula} 其可见光来自尘埃对恒星光线的散射，而不是云团自身产生的同类辐射。分子云是恒星形成的环境，尘埃也会吸收并重新辐射能量。栏目原图版权署名为 Nicola Bugin，未确认转载许可，故本刊不复用该照片。}
+\section*{检索说明}
+本期为短刊，已检索国际时政及12月16日数学新列表；时政未取得足够的一手增量材料，不刊登未经交叉核查的消息。
+\renewcommand{\refname}{参考资料}
+\begingroup\footnotesize\sloppy
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+\end{multicols}
+\end{document}
