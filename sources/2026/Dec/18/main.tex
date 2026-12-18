@@ -1,0 +1,52 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{template}
+\usepackage{amsmath,amssymb,tikz}
+\SetKeys{date={2026年12月18日},vol={066},title={每日有趣新闻},author={编辑部},note={短刊｜观察窗口：12月16日至18日早间（北京时间）。}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{documents}
+\newsitem{公交车为何越等越容易扎堆？}{数学拾趣｜12月17日 arXiv 新列表}{
+Shen 等六位作者研究单线路公交车的间隔控制，提出在乘客完成登车之后决定车辆额外停留时间的非线性控制方法。作者报告，在理想线路及以成都公交8路为背景的模拟中，该方法优于所比较的传统线性控制与强化学习方案。\cite{bus}
+
+公交车扎堆并不一定源于调度员安排不当。假设乘客以平均速率 $\lambda$ 到达车站，车辆间隔为 $h$，每位乘客平均需要 $b$ 分钟登车。在忽略登车期间新增乘客的简化模型中，平均登车耗时约为 $\lambda bh$。前车一旦延误，等待它的乘客便会增多，停站时间随之延长；后车面对的乘客较少，反而可能更快追上前车。这是一个正反馈过程。
+
+例如，取平均每分钟两名乘客，每名乘客登车耗时六秒，则间隔为五分钟和十分钟的车辆分别需要约一分钟和两分钟登车。这个算例不包含下车、车辆容量及交通信号等影响，也不是论文中的实测数据。
+
+\begin{center}
+\begin{tikzpicture}[x=.48cm,y=.65cm]
+\draw[->] (0,0)--(12,0) node[right,font=\scriptsize]{分钟};
+\foreach \x in {0,5,10}{\draw (\x,.1)--(\x,-.1) node[below,font=\scriptsize]{\x};}
+\fill[newsblue] (0,.5) rectangle (5,1);
+\fill[orange!70] (0,1.3) rectangle (10,1.8);
+\node[font=\scriptsize,white] at (2.5,.75){10人};
+\node[font=\scriptsize] at (5,1.55){20人};
+\end{tikzpicture}
+\par{\footnotesize 图1：编辑原创算例，12月18日。假设乘客到达速率为每分钟2人；条长表示车间隔，非实测。}
+\end{center}
+
+真实车站的登车过程还有一个细节：车辆停留期间到达的乘客也可能登车。论文以 M/G/1 排队模型描述这一过程，其中 M 表示泊松到达，G 表示一般服务时间分布，1 表示单服务台。它将随机登车时间纳入控制模型，而不是把它固定为一个常数。
+
+另一项修改是将决策时刻从车辆到站移至准备发车时。此时已经知道实际登车耗时，不必事先猜测。作者再用非负截断函数限制额外停留时间。一般而言，若某控制公式给出建议停留量 $u$，实际可执行的量可写为 $\max(0,u)$；车辆无法通过负停留时间回到过去。
+
+作者给出了有限时间范围内的概率稳定性结论及相应条件，并报告传统时刻表控制在某些目标权衡中仍具有竞争力。这并不意味着强化学习在所有公交网络中都无效：多线路换乘、车辆容量及实时道路状况均可能改变问题结构。本刊核查原始摘要，未复现模拟、核验完整证明或确认同行评议状态。}
+\end{documents}
+\clearpage
+\begin{multicols}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newsitem{数学研究流程也能成为程序}{人工智能与数学｜12月17日新稿}{
+Pelleriti 等人介绍名为 Zero 的研究工作流框架，将不同研究步骤分配给智能体及数学工具，并允许修改执行流程。\cite{zero} 作者报告在离散装填、平面近似染色及拉格朗日松弛等问题上取得结果，其中部分几何构造经过精确算术检查。
+
+这里值得区分搜索与验证：找到一个满足约束的构造可以提供可行性证据，但要证明其最优性，还需要排除所有更优构造。作者报告的验证不能自动推广到框架生成的其他结论。本刊仅核查摘要，未运行程序或检查证明证书。}
+\columnbreak
+\newsitem{秘鲁安第斯山区发生泥石流}{社会与自然灾害｜12月17日}{
+泛美卫生组织17日发布灾害监测通报，转述秘鲁民防机构关于 Huancavelica 地区 Ascensión 的报告：16日夜间泥石流破坏住宅及道路。通报同时记载当地应急部门对水渠坍塌的解释，以及民防机构对强降雨的归因。\cite{paho} 两种描述可能涉及不同环节，尚不能据此确定完整的灾害因果链。}
+\section*{检索说明}
+本期已检索国际时政及数学新列表，未刊登缺乏充分交叉核查的政治消息。采用原创算例图，不使用许可不明的外图。
+\renewcommand{\refname}{参考资料}
+\begingroup\footnotesize\sloppy
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+\end{multicols}
+\end{document}
