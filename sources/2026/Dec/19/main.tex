@@ -1,0 +1,56 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{template}
+\usepackage{amsmath,amssymb,tikz}
+\SetKeys{date={2026年12月19日},vol={067},title={每日有趣新闻},author={编辑部},note={短刊｜观察窗口：12月17日至19日早间（北京时间）。}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{documents}
+\newsitem{相隔一个月的伽马暴，会是同一次爆发吗？}{天体物理｜NASA 12月18日天文图片栏目}{
+NASA 的每日天文图片栏目介绍了一对可能受到引力透镜作用的伽马射线暴。2025年11月15日及12月14日记录的两次事件，编号分别为 GRB 251115A 与 GRB 251214B，具有相近的天空位置和相似的亮度变化。公民科学参与者 Cameron Buccellato 借助人工智能发现了这对候选事件。栏目明确指出，独立核查仍在进行。 \cite{grb}
+
+伽马射线暴是短时间内出现的高能辐射现象。引力透镜则是另一种物理过程：质量改变周围的时空几何，使光沿不同路径传播。一个遥远光源可以因此形成多个像。对于瞬态光源，不同路径的传播时间不同，观察者可能先后看到同一事件，而非同时看到两个持续发光的像。
+
+在薄透镜近似下，令 $\theta$ 表示像的角位置，$\beta$ 表示未受偏折时的源位置，$\psi$ 为无量纲透镜势。到达时间的角位置依赖部分可以写成
+\[
+T(\theta)=K\left[\frac12|\theta-\beta|^2-\psi(\theta)\right],
+\]
+其中 $K$ 是由距离、透镜红移及光速决定的正系数。像的位置满足 $\nabla T=0$，而两个像的到达时间差为 $T(\theta_2)-T(\theta_1)$。这说明时延并不只是几何路径长度差，还包含引力势的贡献。
+
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=.85cm]
+\fill[orange!80] (0,0) circle (.12) node[below=4pt,font=\scriptsize]{源};
+\fill[newsblue!30] (3,0) circle (.38);
+\node[below=12pt,font=\scriptsize] at (3,0){透镜};
+\fill (6,0) circle (.08) node[below=4pt,font=\scriptsize]{观测者};
+\draw[newsblue,thick] (0,0)--(3,1.1)--(6,0);
+\draw[orange!80!black,thick] (0,0)--(3,-.65)--(6,0);
+\end{tikzpicture}
+\par{\footnotesize 图1：编辑原创薄透镜双路径示意，2026年12月19日。折线仅示意偏折，不按实际尺度绘制，不代表候选事件的真实几何。}
+\end{center}
+
+如果两次爆发来自同一源，理想情况下，经时间平移和亮度缩放后，光变曲线应有相应的共同结构。不过，探测器响应、观测噪声及不同能段的覆盖都会影响比较。仅凭曲线相似不能证明透镜假说；还须评估偶然匹配的概率，并尽可能寻找独立的天体物理证据。
+
+如果最终确认，这类瞬态源有望提供研究宇宙距离尺度的另一种途径。但时延本身不足以确定宇宙膨胀率：还需要约束透镜质量分布及相关距离。本刊将该消息视为待验证的候选发现，不将其写成已经确证的首次观测。}
+\end{documents}
+\clearpage
+\begin{multicols}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newsitem{数学拾趣：纠错码的两种近最优条件}{组合数学｜12月18日 arXiv 新列表}{
+de la Cruz 等四位作者研究有限域上的加性码，将两类接近 Singleton 界的编码条件推广到扩域字母表。 \cite{code}
+
+对于通常的线性码，长度 $n$、维数 $k$ 与最小汉明距离 $d$ 满足 $d\le n-k+1$。例如二元重复码 $\{000,111\}$ 的参数为 $n=3,k=1,d=3$，恰好达到此界。加性码则可以仅对较小的基域保持线性，而不必对整个字母表所在的扩域保持线性。
+
+作者报告，当扩域次数 $m$ 整除基域维数 $k$ 时，文中两种近最优条件等价；不整除时一般互不蕴含。研究还涉及广义汉明重量与量子稳定子码。本刊核查原始摘要，未独立验证证明，同行评议状态未确认。}
+\columnbreak
+\newsitem{Terra 的最后一次三角洲观测}{地球科学｜NASA 12月17日公告}{
+NASA 地球观测栏目介绍 Terra 卫星最后一次拍摄密西西比河三角洲的影像，并称这标志着其近27年地球观测工作的结束。 \cite{terra} 长期遥感记录的价值在于能够比较不同年份的地表、水体和大气变化；实际比较仍需考虑传感器校准、季节及云层等条件。}
+\section*{检索说明}
+本期检索国际时政及数学新列表，未刊登尚缺充分交叉核查的政治消息。未归档外部照片，采用原创物理示意图。
+\renewcommand{\refname}{参考资料}
+\begingroup\footnotesize\sloppy
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+\end{multicols}
+\end{document}
