@@ -1,0 +1,63 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{template}
+\usepackage{amsmath,amssymb,tikz}
+\SetKeys{date={2026年12月20日},vol={068},title={每日有趣新闻},author={编辑部},note={短刊｜观察窗口：12月18日至20日早间（北京时间）。}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{documents}
+\newsitem{奔赴火星之前，如何用红外相机看地球？}{行星科学｜NASA 12月18日发布}{
+美国国家航空航天局地球观测栏目公布了 ESCAPADE 双探测器任务中 Gold 探测器拍摄的地球影像。拍摄发生在11月9日，而非公告当天；当时探测器距地球约62000公里，正在离开地球附近空间。任务旨在研究太阳风与火星磁层及大气的相互作用。两艘探测器预计于2027年9月抵达火星。\cite{gold}
+
+这次观测值得关注的地方，是同一颗行星可以在不同波段呈现截然不同的面貌。可见光照片主要记录太阳光被地表、大气和云层散射或反射后的信号；热红外相机则能够接收物体自身发出的辐射。因此，在没有太阳直接照射的夜半球，热红外观测仍然可以取得有用信息。
+
+任务所搭载的 VISIONS 双相机系统包含可见光与热红外通道。后者覆盖约8至14微米波段。\cite{gold} 这个波段为何适合观测行星表面？可以从理想黑体模型理解。设绝对温度为 $T$，按波长表示的黑体辐射谱峰值满足维恩位移定律
+\[
+\lambda_{\max}T\simeq 2898\,\mu\mathrm{m\,K}.
+\]
+若取温度为300 K，峰值波长约为9.66微米；若取220 K，则约为13.17微米。这两个假设温度对应的峰值均落在相机的红外波段内。
+
+\begin{center}
+\begin{tikzpicture}[x=.32cm,y=.7cm]
+\fill[newsblue!15] (8,0) rectangle (14,2.1);
+\draw[->] (3,0)--(19,0) node[right,font=\scriptsize] {$\mu$m};
+\foreach \x in {4,8,12,16} \draw (\x,0)--(\x,-.1) node[below,font=\scriptsize]{\x};
+\draw[orange!80!black,very thick] (9.66,0)--(9.66,1.6) node[above,font=\scriptsize]{300 K};
+\draw[newsblue,very thick] (13.17,0)--(13.17,.8) node[above,font=\scriptsize]{220 K};
+\end{tikzpicture}
+\par{\footnotesize 图1：编辑原创黑体峰值波长算例，12月20日。阴影为仪器波段；竖线不是实测光谱，线高不表示辐射强度。}
+\end{center}
+
+真实物体并非理想黑体。辐射率随材料和波长改变，大气也会吸收及发射红外辐射。由观测辐亮度反演的亮度温度，不能不加条件地当作物体的实际热力学温度。云层遮挡还可能使仪器主要看到较高、较冷的大气层，而非地面。
+
+这也是行星遥感需要多种仪器的原因。光学照片提供地貌及反射特征，红外观测补充热状态信息，粒子和电磁场仪器则用于研究太阳风与行星环境的耦合。双探测器还可以帮助区分空间结构与随时间变化的现象，但具体能力取决于轨道及观测配置。
+
+目前的地球影像属于赴火星途中取得的观测，不能当作已经完成的火星科学成果。本刊采用物理算例图，原始照片及其署名可在公告中查阅。}
+\end{documents}
+\clearpage
+\begin{multicols}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newsitem{数学拾趣：局部接近直线，不等于整体容易展开}{几何分析｜12月18日 arXiv 新列表}{
+YaoKai Bian 的预印本研究超曲面的双 Lipschitz 参数化，报告对 Semmes 所提问题给出否定答案。\cite{bian}
+
+设两个度量空间之间有映射 $f$，若存在 $L\ge1$，使任意两点满足
+\[
+L^{-1}d(x,y)\le d(f(x),f(y))\le Ld(x,y),
+\]
+则称该映射为双 Lipschitz 映射。它不仅保持拓扑结构，还限制距离的伸缩幅度。
+
+作者构造一族光滑超曲面，声称其单位法向量的有界平均振荡半范数和弦弧常数可以保持很小，但最优双 Lipschitz 参数化常数仍随构造规模增长。直观上，局部几何控制未必足以提供统一的全局距离控制。
+
+论文还研究有限点集检测这种畸变所需的规模。本刊仅核查原始摘要，未独立验证证明，同行评议状态未确认。}
+\columnbreak
+\newsitem{从数学模型看遥感的温度反演}{科学背景｜编辑说明}{
+对于固定波长，理想黑体的谱辐亮度随温度单调增加。因此，如果知道仪器测得的辐亮度，并假定目标是黑体，就可以反求一个温度。实际遥感还需要处理仪器响应、目标辐射率及传播介质。不同物理模型可能产生相近的观测信号，这类反问题的困难不仅在于计算，也在于参数是否可辨识。此段为头条的物理背景，并非新增研究结果。}
+\section*{检索说明}
+本期核查国际时政及12月18日数学新列表；政治消息未完成充分交叉核查，不予刊登。外部照片复用许可未单独确认，采用原创算例图。
+\renewcommand{\refname}{参考资料}
+\begingroup\footnotesize\sloppy
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+\end{multicols}
+\end{document}
