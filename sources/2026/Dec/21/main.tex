@@ -1,0 +1,63 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{template}
+\usepackage{amsmath,amssymb,tikz}
+\SetKeys{date={2026年12月21日},vol={069},title={每日有趣新闻},author={编辑部},note={短刊｜12月19日至21日早间观察；周末数学背景阅读。}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{documents}
+\newsitem{知道体积变化与旋转，能否恢复一个映射？}{数学拾趣｜12月18日 arXiv 列表所载预印本}{
+Baihan Zhao、Zicong Zhou 与 Guojun Liao 在一篇52页的预印本中讨论映射的唯一性问题：给定边界值、雅可比行列式及旋度，是否足以确定映射？作者报告，一般情况下答案是否定的，但附加适当条件后可以恢复唯一性。\cite{maps}
+
+先从定义出发。设 $\varphi:\Omega\to\mathbb R^n$ 是可微映射，其导数矩阵 $D\varphi$ 描述局部线性变换。行列式描述有向体积的局部缩放；在二维中，旋度是 $\partial_x\varphi_2-\partial_y\varphi_1$。高维中可用导数矩阵的反对称部分表达对应信息。
+
+例如，二维线性映射的矩阵
+\[
+ A=\begin{pmatrix}2&0\\0&1/2\end{pmatrix}
+\]
+与单位矩阵具有相同的行列式及零旋度，却会将正方形变成长方形。这并非论文所需的完整反例，因为二者的边界值不同。它只说明局部数据本身不能确定形状。
+
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+\draw[newsblue,thick,fill=newsblue!10] (0,0) rectangle (1.4,1.4);
+\draw[->] (1.6,.7)--(2.4,.7);
+\draw[newsblue,thick,fill=newsblue!10] (2.6,.35) rectangle (5.4,1.05);
+\node[below,font=\scriptsize] at (.7,0) {$I$};
+\node[below,font=\scriptsize] at (4,.35) {$A$};
+\end{tikzpicture}
+\par{\footnotesize 图1：编辑原创等面积线性变换算例，2026年12月21日；非论文反例。}
+\end{center}
+
+困难恰恰在于边界约束。若两个映射旋度相同，在单连通区域内，它们的差可以写成某个标量势的梯度。边界值相同意味着这个梯度在边界消失。然而行列式约束是非线性的，不能直接把问题化为普通的拉普拉斯方程。
+
+设 $U,V$ 为两个导数矩阵，利用行列式的微分公式可以写出
+\[
+ \det U-\det V
+ =\int_0^1 \operatorname{cof}(V+t(U-V))
+ :(U-V)\,dt.
+\]
+这里冒号表示矩阵逐项乘积之和，$\operatorname{cof}$ 为余因子矩阵。若映射之差是梯度，矩阵之差便是势函数的 Hessian。这说明为何问题会与二阶偏微分方程联系起来。}
+\end{documents}
+\clearpage
+\begin{multicols}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newsitem{从反例到唯一性}{头条续篇}{
+作者报告，在闭球上可以构造两个不同的光滑保体积微分同胚，它们在边界附近均为恒等映射，旋度也相同。论文还声称，在导数矩阵的对称部分满足相应定性条件时，可以通过椭圆型方程获得唯一性及稳定性结论。\cite{maps}
+
+这类研究提醒我们，逆问题的关键不只是测量数量，还在于数据是否足以排除不同的解。即使唯一性成立，测量误差是否会造成巨大重建误差仍是另一个问题。上述矩阵算例与行列式恒等式是编辑独立说明，不构成对论文反例或定理的验证。本刊核查了原始摘要，未独立复核全文证明，同行评议状态未确认。}
+\newsitem{多指标排序：有效方案未必能排第一}{运筹学｜周末背景阅读}{
+Alexandre Flachs 与 Yves De Smet 的预印本研究 PROMETHEE 多指标排序方法的重新参数化。作者报告，某些 Pareto 有效方案在该方法中无法通过调整偏好参数而独占首位，并提出更紧凑的优化模型。\cite{rank}
+
+Pareto 有效意味着不存在另一方案在所有指标上均不差、且至少一项严格更好；它并不等价于任何特定排序规则中的第一名。本刊仅核查摘要，未复现实验，评审状态未确认。}
+\columnbreak
+\newsitem{从远处看海洋的反光}{航天｜12月20日媒体报道，原研究12月16日}{
+NASA 的 OSIRIS-APEX 探测器利用飞掠地球的机会观测海洋反射阳光的信号。NASA 于12月16日公布研究，12月20日有媒体再次报道。\cite{nasa,news} 这种观测有助于检验未来系外行星遥感模型。液体表面的镜面反射具有方向性，因此观测角度十分重要。地球上的成功观测并不意味着已经发现系外海洋，更不能作为发现生命的证据。}
+\section*{检索说明}
+本期核查国际时政及 arXiv 数学列表。周末列表标示12月18日，所选论文详情页提交时间分别为10月27日和25日，故作为背景阅读，不称当日新发表。时政材料未完成一手交叉核查，不予刊登。采用原创示意图，未使用许可未确认的外部照片。
+\renewcommand{\refname}{参考资料}
+\begingroup\footnotesize\sloppy
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+\end{multicols}
+\end{document}
