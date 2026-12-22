@@ -1,0 +1,55 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{template}
+\usepackage{amsmath,amssymb,tikz}
+\SetKeys{date={2026年12月22日},vol={070},title={每日有趣新闻},author={编辑部},note={短刊｜12月21日至22日早间观察（北京时间）。}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{documents}
+\newsitem{从几何走向算术：Arthur--Ramanujan 猜想的新进展}{数学｜12月21日 arXiv 新列表}{
+Dennis Gaitsgory、Vincent Lafforgue 与 Sam Raskin 在预印本中宣布证明函数域上 Arthur--Ramanujan 猜想的非分歧情形。论文于12月17日提交，21日列入新稿列表。作者将尖点特征函数与 Arthur 参数联系起来，并证明相应参数的不可约性，从而得到预期的 Hecke 特征值估计。\cite{arthur}
+
+为什么一个关于特征值的问题会通向代数几何？先看一个有限维的类比。设线性算子 $T$ 作用在向量空间上，如果 $Tv=\lambda v$，那么反复施加算子就得到 $T^kv=\lambda^kv$。特征值的绝对值决定这一方向上的增长速度。因此，对特征值给出上界，实际上是在限制算子能够产生的增长。
+
+数论中的 Hecke 算子并非任意矩阵，而是带有算术结构的一族算子。研究对象也不是普通有限维向量，而是满足特定条件的自守函数。尖点条件排除了某些来自较低层次的贡献。Ramanujan 型问题要求这些算子的谱满足比一般粗略估计更强的限制。
+
+函数域与数域是现代数论的两类基本对象。例如，有限域 $\mathbb F_q$ 上的有理函数域 $\mathbb F_q(t)$ 与有理数域 $\mathbb Q$ 都有丰富的整除理论，但前者还具有代数曲线提供的几何结构。这种结构使几何方法能够参与算术问题的研究。
+
+\begin{center}
+\begin{tikzpicture}[node distance=1cm]
+\node[draw,rounded corners,align=center] (a) {自守侧\\Hecke 特征值};
+\node[draw,rounded corners,align=center,below of=a] (b) {谱侧\\参数及其结构};
+\node[draw,rounded corners,align=center,below of=b] (c) {返回算术\\特征值估计};
+\draw[->,newsblue,thick] (a)--(b);
+\draw[->,newsblue,thick] (b)--(c);
+\end{tikzpicture}
+\par{\footnotesize 图1：编辑原创研究路线概念图，2026年12月22日；依据论文摘要，非证明流程。}
+\end{center}
+
+作者报告利用函数域几何 Langlands 理论的近期进展，将原问题转到谱侧处理。这一策略的意义在于，原来表现为数值不等式的问题，可以借助参数的结构性质来研究。不可约性在此并不是简单地说某个矩阵无法对角化，而是有关参数的表示论性质。
+
+必须强调，非分歧情形是明确的范围限制；函数域上的结果也不能自动推广到数域。本刊核查了原始摘要及提交记录，未独立验证证明，同行评议状态未确认。}
+\end{documents}
+\clearpage
+\begin{multicols}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newsitem{火星奥德赛号留下的最后一批地表影像}{航天｜NASA 12月21日发布}{
+NASA 喷气推进实验室公布了火星奥德赛号进入安全模式之前取得的部分末期影像。公告称，探测器于2026年11月6日进入安全模式；公布的影像中可辨认盖尔陨石坑及其内部的夏普山。\cite{odyssey}
+
+轨道遥感与地面巡视具有互补性。前者能够把局部地貌放进更广阔的区域背景，后者则能够直接研究岩石与沉积层。陨石坑内部的地层和地形尤其适合提出关于地质演化的问题，但仅凭一幅影像无法确定岩石的化学组成或形成时代。
+
+安全模式通常意味着航天器优先保护自身并限制常规操作，不能仅凭这一状态推断具体故障机制。本刊不对恢复通信的可能性作预测。}
+\columnbreak
+\newsitem{月球基础设施进入合同阶段}{航天工程｜NASA 12月21日公告}{
+NASA 宣布向 Voyager Technologies 授予合同，负责将由 Northrop Grumman 开发的 LID-1 月球基础设施演示载荷送往月球南极区域。这是月球基地建设初期的一项安排。\cite{moon}
+
+合同授予意味着采购和实施安排取得进展，并不意味着载荷已经发射、着陆或完成演示。后续仍需关注任务实施及实际测试结果。}
+\section*{检索说明}
+本期检查12月21日国际时政报道及 arXiv 数学新列表。时政候选未完成一手交叉核查，暂不刊登。采用原创概念图，不使用许可未经确认的外部照片。
+\renewcommand{\refname}{参考资料}
+\begingroup\footnotesize\sloppy
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+\end{multicols}
+\end{document}
