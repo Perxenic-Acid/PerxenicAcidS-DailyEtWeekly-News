@@ -1,0 +1,72 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{template}
+\usepackage{amsmath,amssymb,tikz}
+\SetKeys{date={2026年12月24日},vol={072},title={每日有趣新闻},author={编辑部},note={短刊｜12月23日至24日午间观察（北京时间）。}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{documents}
+\newsitem{在图上随机选地标，要选多少次才能认出自己？}{数学拾趣｜12月23日 arXiv 新列表}{
+Jesse Geneson、Haojun Lu 与 Kyle Worley 在预印本《图的概率度量维数》中研究一个随机版的图定位问题：独立、均匀地反复抽取顶点，直到取得的地标足以区分所有对象。它有别于经典度量维数所问的最小地标集合问题，因为随机抽样可能不断遇到已经见过的顶点。论文于12月20日提交，23日列入新稿列表。\cite{metric}
+
+把图的每条边看作长度为1的道路。对某个未知顶点 $v$，向地标 $s_1,\ldots,s_k$ 测得的距离形成向量
+\[
+ (d(v,s_1),\ldots,d(v,s_k)).
+\]
+如果不同顶点的向量总不相同，这组地标就能解决定位问题。
+
+例如，在一条路径 $P_n$ 上，只要选取一个端点，从该端点量得的距离便能标定整条路径。反过来，在完全图 $K_n$ 上，如果还有两个未被选中的顶点，它们到全部地标的距离都是1，无法区分；所以至少要见过 $n-1$ 个不同顶点。
+
+\begin{center}
+\begin{tikzpicture}[x=.8cm,y=.8cm]
+\foreach \i in {0,...,4} {
+  \ifnum\i>0 \draw (\i-1,0)--(\i,0); \fi
+  \fill[newsblue] (\i,0) circle(2pt);
+  \node[below,font=\scriptsize] at (\i,0) {\i};
+}
+\draw[newsblue,thick] (0,0) circle(5pt);
+\node[above,font=\scriptsize] at (2,0.13) {一个端点即可定位};
+\begin{scope}[shift={(2,-2.3)}]
+\foreach \i in {0,...,4} {\coordinate (p\i) at (72*\i+90:1);}
+\foreach \i in {0,...,4} {\foreach \j in {0,...,4} {\ifnum\i<\j \draw[gray] (p\i)--(p\j);\fi}}
+\foreach \i in {0,1,2} {\fill[newsblue] (p\i) circle(3pt);}
+\foreach \i in {3,4} {\draw[newsblue,thick,fill=white] (p\i) circle(3pt);}
+\node[below,font=\scriptsize,align=center] at (0,-1.25) {两个空心顶点到三个蓝色地标\\距离向量均为 $(1,1,1)$};
+\end{scope}
+\end{tikzpicture}
+\par{\footnotesize 图1：编辑原创 $P_5$ 与 $K_5$ 例子。}
+\end{center}
+
+\textbf{从最优选择到随机等待。} 对 $K_n$，如果已经见过 $j$ 个不同顶点，下次遇到新顶点的概率为 $(n-j)/n$。因此见到下一个新顶点所需抽样次数的均值为 $n/(n-j)$。求和得到标准顶点定位的期望：
+\[
+ \sum_{j=0}^{n-2}\frac{n}{n-j}
+ = n(H_n-1),\quad
+ H_n=\sum_{i=1}^n\frac1i.
+\]
+该式是编辑独立推导的完全图算例。它说明，即使最小地标数是 $n-1$，随机抽取所需次数的数量级也会增至 $n\log n$。重复抽到旧地标是额外开销的来源。}
+\end{documents}
+\clearpage
+\begin{multicols}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newsitem{定位对象也可以是一条边}{头条续篇}{
+对于边 $uv$，将地标 $s$ 到它的距离定义为 $\min(d(s,u),d(s,v))$。混合定位要求同时区分顶点和边。论文摘要称，对于有 $n$ 个顶点、$\ell$ 个叶子的树，均匀随机抽样的混合定位期望为 $nH_\ell$。\cite{metric}
+
+叶子为什么重要？设叶子 $u$ 的唯一邻点为 $v$。除了 $u$ 自己，任何顶点 $s$ 到 $v$ 的距离都恰好等于它到边 $uv$ 的距离。因此，要区分顶点 $v$ 与边 $uv$，叶子 $u$ 必须被选中。对所有叶子都有同一必要条件。这提示混合定位与收集指定的 $\ell$ 类地标之间存在联系；收齐所有叶子的平均次数正是 $nH_\ell$。
+
+上述必要性和完全图算例不依赖预印本中的复杂证明。本刊未独立复核作者关于一般树的充分性与其他图族的结果，同行评议状态未确认。}
+\newsitem{好奇号刷新火星地表任务的运行纪录}{航天｜NASA 12月23日发布}{
+NASA 称，好奇号于23日达到任务第5112个火星日，比机遇号运行纪录多一个火星日。一个火星日约24小时39分钟。探测器仍在盖尔陨石坑开展地质观测；这个纪录指地表任务运行时长，并非单次移动距离或发现数量。\cite{curiosity}}
+\columnbreak
+\newsitem{联大任命临时秘书长}{国际｜12月23日联大会议}{
+联合国大会23日任命来自圭亚那的 Catherine Pollard 为临时秘书长，任期自2027年1月1日至2月28日。此前安理会推荐她担任这一职位，为正式继任者的选聘争取时间；她本人不参与正式继任者的竞争。\cite{un}
+
+此次安排是联合国在秘书长任命程序中的过渡措施。联大主席表示，过渡不构成先例，并敦促安理会在临时任期结束前提出正式人选。这意味着新任临时负责人已经确定，但正常期限内的继任者尚未确定。}
+\section*{检索说明}
+本期核查12月23日 arXiv 数学新稿列表与联合国一手会议材料；数学例图为原创。
+\renewcommand{\refname}{参考资料}
+\begingroup\footnotesize\sloppy
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+\end{multicols}
+\end{document}
