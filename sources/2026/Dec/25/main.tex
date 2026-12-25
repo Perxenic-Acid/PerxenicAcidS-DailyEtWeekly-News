@@ -1,0 +1,64 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{template}
+\usepackage{amsmath,amssymb,tikz}
+\SetKeys{date={2026年12月25日},vol={073},title={每日有趣新闻},author={编辑部},note={短刊｜12月24日至25日早间（北京时间）。}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{documents}
+\newsitem{行星的大气为何反向流向恒星？}{天文学｜NASA 12月24日发布}{
+年轻恒星不仅能照亮行星，也能改变行星大气的演化。哈勃空间望远镜对系外行星 DS Tucanae A b 的观测显示，逸出的氢气可能受到恒星磁场的约束，向恒星输运。NASA 公告称，相关研究发表于《自然天文学》。\cite{hubble}
+
+这颗行星的尺寸与海王星相近，公转周期约八天，所在系统距地球约140光年。2019年，TESS 通过凌星观测发现它；研究团队从2020年开始利用哈勃取得紫外光谱。年轻恒星的高能辐射可以加热行星外层大气，使部分气体脱离行星引力的束缚。
+
+通常的直觉是，恒星风会把这些气体推向远离恒星的方向。然而，研究者从光谱中推断出向恒星运动的氢气，其速度约为每秒100至400公里。行星前后均出现氢气的观测迹象。团队通过比较模型，提出磁场导引气体的解释。\cite{hubble}
+
+\textbf{如何从光谱判断运动？} 原子对特定波长的光具有选择性吸收。若吸收物质与观测者存在相对径向运动，吸收线的位置就会发生多普勒偏移。在速度远小于光速时，
+\[
+ \frac{\Delta\lambda}{\lambda_0}\simeq\frac{v_r}{c}.
+\]
+其中 $\lambda_0$ 为静止波长，$v_r$ 为远离观测者的径向速度，$c$ 为光速。光谱给出的是视线方向的速度分量，而不是完整的三维轨迹。
+\columnbreak
+
+磁场对带电粒子的作用与对中性氢原子的作用不同。电离气体能够与磁场耦合，而中性成分可通过碰撞和电荷交换与等离子体相互作用。因此，不能简单地把每个氢原子看成沿磁力线滑动的小球。实际流动还受到引力、压力梯度及恒星风影响。
+
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+\fill[orange!65] (0,0) circle(.7);
+\fill[newsblue!65] (4,0) circle(.28);
+\draw[gray,dashed] (0,.8) .. controls (2,2) and (4,1.7) .. (4,0);
+\draw[gray,dashed] (0,-.8) .. controls (2,-2) and (4,-1.7) .. (4,0);
+\draw[->,very thick,newsblue] (3.7,0) -- (2.3,0);
+\draw[->,very thick,newsblue] (2.3,0) .. controls (1.5,1.3) and (.4,1.4) .. (0,.7);
+\draw[->,very thick,newsblue] (2.3,0) .. controls (1.5,-1.3) and (.4,-1.4) .. (0,-.7);
+\node[below] at (0,-1.6) {恒星};
+\node[below] at (4,-.5) {行星};
+\end{tikzpicture}
+\par{\footnotesize 图1：编辑原创气体输运概念图，非观测影像，尺度及磁场形状均不代表实测值。}
+\end{center}
+
+\textbf{证据的边界。} 这项工作的重要性在于观测到反常的速度方向，并提出与数据相容的物理模型。磁场拓扑及质量输运的具体过程仍依赖模型推断。它并不意味着所有近轨道行星都会以同一种方式损失大气。未来需要比较更多年轻行星系统，才能判断这种机制的普遍程度。本刊核查了任务团队公告，未独立复算光谱或数值模拟。}
+\end{documents}
+\clearpage
+\begin{multicols}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newsitem{随机平移曲面上的零点簇}{数学拾趣｜12月24日 arXiv 新列表}{
+Richard Cao 与 Amaranta Martinez De La Rosa 研究亏格趋于无穷的随机平移曲面上，阿贝尔微分零点形成的局部簇。\cite{clusters}
+
+平移曲面可由平面多边形沿平行边粘合得到；除有限个锥形奇点外，局部坐标变换是平移。阿贝尔微分的零点对应这种奇点。作者考虑包含 $q$ 个零点的局部结构，并声称在适当尺度变换下，孤立簇形成的点过程趋于泊松点过程。
+
+泊松点过程的典型性质是互不相交区域中的计数独立，各区域的平均计数由强度测度给出。这种极限描述的是随机几何结构的统计规律，而非每张曲面的零点都独立分布。论文还讨论三个零点形成的三角形与线形构型。本刊仅核查摘要，未验证证明，同行评议状态未确认。}
+\columnbreak
+\newsitem{国际空间站冷却系统维修仍待继续}{航天｜路透社12月25日报道}{
+两名宇航员完成一次约六小时的舱外维修，尝试更换故障冷却泵。部分流体连接未能拆除，维修尚未结束。据路透社转述 NASA，空间站人员安全，地面团队已减少部分非必要系统的运行，以减轻另一冷却回路的负担。\cite{iss}
+
+真空环境中，设备产生的热量不能直接依靠空气对流散向外界。冷却回路将热量输送到辐射器，再以热辐射形式排出。冗余回路能够提供故障缓冲，但不代表系统可以无限期保持原有负载。后续维修安排仍待确认。}
+\section*{检索说明}
+本期核查国际时政及12月24日数学新列表。俄乌节日期间停火的执行情况存在相互矛盾的说法，未作独立核实，故不列为正式报道。外图未使用。
+\renewcommand{\refname}{参考资料}
+\begingroup\footnotesize\sloppy
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+\end{multicols}
+\end{document}
