@@ -1,0 +1,71 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{template}
+\usepackage{amsmath,amssymb,tikz}
+\SetKeys{date={2026年12月26日},vol={074},title={每日有趣新闻},author={编辑部},note={短刊｜12月25日至26日午间观察（北京时间）。}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{documents}
+\newsitem{无理数有多难逼近？两个数论谱中的新区间}{数学拾趣｜12月25日 arXiv 新列表}{
+京都大学 Koki Yamada 的预印本研究拉格朗日谱与马尔可夫谱的内部结构。作者报告，在既有的 Hall 射线之外发现两个具有正长度的区间；论文于12月23日提交，25日列入新稿列表。它不仅讨论某个常数是否属于谱，还讨论连续一段实数能否被实现。\cite{spectrum}
+
+从有理逼近的尺度出发。给定无理数 $\alpha$，考虑不等式
+\[
+ \left|\alpha-\frac pq\right|<\frac1{cq^2},
+ \qquad p\in\mathbb Z,\ q\in\mathbb N .
+\]
+若 $c$ 越大，误差要求越严。使上述不等式有无穷多组解的正实数 $c$ 的上确界，记为 $\ell(\alpha)$。拉格朗日谱 $L$ 收集所有无理数的有限 $\ell(\alpha)$ 值。Hurwitz 的经典定理表明，所有无理数都能保证达到逼近常数 $\sqrt5$；黄金比例恰好达到这一极限。\cite{spectrum}
+
+乍看之下，$\alpha$ 可以连续变化，$\ell(\alpha)$ 的所有可能值也应该连续覆盖一段区间。然而 $\ell$ 涉及无穷多有理逼近的极限行为，并不具有普通连续函数的性质。实际上，3以下的拉格朗日谱是离散的，仅以3为聚点。
+
+\textbf{连分数如何进入问题？} 对双向正整数数列 $(a_i)_{i\in\mathbb Z}$，定义局部量
+\[
+ \lambda_i=a_i+[0;a_{i-1},a_{i-2},\ldots]
+                 +[0;a_{i+1},a_{i+2},\ldots].
+\]
+Perron 的表示定理把 $L$ 描述为这些双向数列的 $\limsup_{i\to+\infty}\lambda_i$ 的有限值集合；马尔可夫谱 $M$ 则用全体整数下标的上确界。二者共享同一种局部量，却以不同方式处理整条数列。
+
+例如，若所有 $a_i=2$，两侧的无限连分数都等于满足 $u=1/(2+u)$ 的正根 $u=\sqrt2-1$。所以 $\lambda_i=2+2u=2\sqrt2$ 恒成立。由上述表示定理，$2\sqrt2$ 属于两谱。这个独立算例说明，周期结构常给出可精确计算的谱值。}
+\end{documents}
+\clearpage
+\begin{multicols}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newsitem{从孤立的数走向完整区间}{头条续篇}{
+早在1947年，Hall 证明了 $[6,\infty)\subseteq L$；此后 Freiman 确定两谱最大的公共半直线的左端点
+$c_F\simeq4.527829566$。Yamada 报告在此端点下方证明了以下两个完整区间都属于 $L\cap M$：
+\[
+ \begin{gathered}
+ [4.51104888,4.52],\\
+ [4.52173315,4.52762938].
+ \end{gathered}
+\]
+\begin{center}
+\begin{tikzpicture}[x=2.45cm,y=.7cm]
+\draw[->] (0,0)--(3.15,0);
+\foreach \n/\v in {0/4.51,1/4.52,2/4.53,3/4.54}
+ {\draw (\n,0.1)--(\n,-.1); \node[below,font=\scriptsize] at (\n,-.1){\v};}
+\draw[newsblue,line width=2pt] (.104888,0)--(1,0);
+\draw[newsblue,line width=2pt] (1.173315,0)--(1.762938,0);
+\draw[newsblue,line width=2pt,->] (1.7829566,0)--(3.05,0);
+\draw[gray,dashed] (1.7829566,0)--(1.7829566,.65);
+\node[above,font=\scriptsize] at (1.7829566,.65) {$c_F$};
+\end{tikzpicture}
+\par{\footnotesize 图1：依论文数值绘制。蓝色表示已声明包含的区间；白色未标部分不表示全部为空。}
+\end{center}
+其证明通过有限状态之间的区间覆盖关系构造可无限延续的连分数，并用计算机验证覆盖条件。本刊核查了论文摘要、定义与主定理，未独立运行证明证书。两段区间也不意味着所有较小数值已经分类。}
+\newsitem{用蛋白质引导无机晶体生长}{材料化学｜12月24日研究机构发布}{
+华盛顿大学蛋白质设计研究所报告，两项发表于《科学》的研究分别利用人工设计蛋白质控制羟基磷灰石以及氧化锌、赤铁矿等材料的矿化。研究团队借助蛋白质支架限定晶体生长的空间。材料形成受成核与晶面生长影响，因此空间约束并不是简单地把现有材料压成指定形状。实验室的控制能力不等同于已实现工业量产。\cite{protein}}
+\columnbreak
+\newsitem{节日期间停火执行仍有争议}{时政｜12月24日至25日}{
+欧洲多国领导人在24日的联合声明中欢迎阶段性停火安排，并呼吁将其延伸为覆盖整个节日的连续停火。25日路透社报道，美方称未收到大规模远程攻击的报告，但俄乌双方均指责对方违反停火。两方声明的统计口径与独立核查情况不同，故不将任何一方的指控视为已确认事实，也不将阶段性停火等同于长期和平协议。\cite{eu,reuters}}
+\newsitem{天上的雪天使}{天文｜12月25日每日天文图}{
+NASA 每日天文图介绍恒星形成区 S106：新生大质量恒星发出的紫外辐射使周围气体电离，形成双翼状的发射星云。图像合成了可见光与 X 射线数据，紫色标记的 X 射线源并非肉眼所见颜色。此为既有观测的节日选图，不是当天发现的新星云。\cite{apod}}
+\section*{检索说明}
+数学区间图为原创；未使用授权条件未确认的外部照片。
+\renewcommand{\refname}{参考资料}
+\begingroup\footnotesize\sloppy
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+\end{multicols}
+\end{document}
