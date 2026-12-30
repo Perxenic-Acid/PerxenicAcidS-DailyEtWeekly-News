@@ -1,0 +1,90 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{template}
+\usepackage{amsmath,amssymb,tikz}
+\SetKeys{date={2026年12月30日},vol={078},title={每日有趣新闻},author={编辑部},note={短刊｜12月29日至30日晨间观察（北京时间）。}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{documents}
+\newsitem{只看距离矩阵的特征值，能认出一张图吗？}{数学拾趣｜谱图论｜12月29日 arXiv 新列表}{
+给定一个网络，若不知道边的具体连接方式，只知道最短路距离矩阵的全部特征值，能否恢复其结构？Sakander Hayat 与 Murad ul Islam Khan 的预印本对汉明图给出了新的反例和一个限定条件下的唯一性结论。论文于12月24日提交，29日列入 arXiv 新稿列表。\cite{hamming}
+
+\textbf{汉明图及其距离矩阵。} 将长为 $d$、每位有 $q$ 种取值的字符串作为顶点，相差恰好一位的两串之间连边，所得图记为 $H(d,q)$。共有 $q^d$ 个顶点，每点有 $d(q-1)$ 条邻边。两串的最短路长度就是不同位置的数目，因此图的直径为 $d$。二进制情形 $q=2$ 正是常见的超立方体；$H(2,2)$ 是四边形。
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=1.25cm]
+\foreach \x/\y/\s in {0/0/00,1/0/01,1/1/11,0/1/10}
+ {\node[circle,draw=newsblue,fill=newsblue!7,inner sep=2pt] (n\s) at (\x,\y) {\small\s};}
+\draw[newsblue,thick] (n00)--(n01)--(n11)--(n10)--(n00);
+\draw[gray,dashed] (n00)--(n11);
+\node[font=\scriptsize,below] at (.5,-.27){实线：距离1；虚线：距离2};
+\end{tikzpicture}
+\par{\footnotesize 图1：$H(2,2)$ 原创示意。虚线不是图的边。}
+\end{center}
+按 $00,01,10,11$ 排列顶点，距离矩阵为
+\[
+ D=\begin{pmatrix}
+ 0&1&1&2\\1&0&2&1\\
+ 1&2&0&1\\2&1&1&0
+ \end{pmatrix}.
+\]
+其特征值为 $4,-2,-2,0$。重排顶点只会以置换矩阵对 $D$ 作相似变换，特征值不变。所以谱相异的图一定不同构，反过来则未必成立。
+
+\textbf{为何谱的形状如此简单？} 设 $J_q$ 为全1矩阵，$I_q$ 为单位矩阵。第 $i$ 位是否不同，用矩阵 $J_q-I_q$ 表示；其它位不施加条件。利用 Kronecker 积可将距离矩阵写成
+\[
+ D=\sum_{i=1}^d J_q^{\otimes(i-1)}
+  \otimes (J_q-I_q)\otimes
+   J_q^{\otimes(d-i)}.
+\]
+每个坐标空间可分为常数向量张成的一维空间及其零和补空间。$J_q$ 在两空间上的作用分别是乘 $q$ 和乘 $0$；$J_q-I_q$ 则分别乘 $q-1$ 和乘 $-1$。
+
+所以全常数张量是特征值 $d(q-1)q^{d-1}$ 的特征向量；恰有一个零和因子的张量特征值为 $-q^{d-1}$；至少两个零和因子的张量被所有求和项消去。三个类型覆盖全空间，独立求得完整距离谱：
+\[
+\begin{array}{c|r}
+\text{特征值}&\text{重数}\\\hline
+d(q-1)q^{d-1}&1\\
+-q^{d-1}&d(q-1)\\
+0&q^d-1-d(q-1)
+\end{array}
+\]
+可见 $D$ 的阶数随 $d$ 指数增长，秩却仅为 $1+d(q-1)$。光谱中的绝大多数维度被压成零。}
+\end{documents}
+\clearpage
+\begin{multicols}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newsitem{特征值相同，甚至直径都能不同}{头条续篇}{
+作者在定理1.3中给出构造：对于偶数 $q\geq6$，当 $d\geq q(q-2)/2$ 时，可找到与 $H(d,q)$ 距离同谱的 Cayley 图，但它的度数少2，直径为 $d+(q-2)^2/2$，且不是距离正则图。Cayley 图是借助群及一组生成元定义连接关系的图；这类构造仍有高度对称性。\cite{hamming}
+
+例如论文给出的参数 $H(12,6)$，对应比较如下：
+\begin{center}
+\begin{tabular}{lrr}
+图 & 度数 & 直径\\\hline
+汉明图 &60&12\\
+同谱图 &58&20
+\end{tabular}
+\par{\footnotesize 表1：据论文定理及示例整理。两图顶点数均为 $6^{12}$。}
+\end{center}
+距离正则性比各顶点度数相同更强：若顶点 $x,y$ 相距 $i$，则 $y$ 的邻点中到 $x$ 距离为 $j$ 的点数，只取决于 $i,j$，而不能依赖具体顶点。在汉明图中可直接逐位数出这些数量；论文构造的反例不满足此条件。
+
+但这不说明所有汉明图都无法辨识。此前已知二进制超立方体由距离谱唯一确定。论文还声称，若将候选限定为可等距嵌入某汉明图的图，汉明图在该类中可由距离谱唯一识别。等距嵌入要求所有顶点对的最短路距离都得到保存，远强于普通的子图关系。
+
+本刊独立推导了左页谱公式，但未独立复核论文的全部反例构造或证明，也未将该 arXiv 版本视为已通过同行评议的成果。}
+\newsitem{古巴局势进入安理会紧急讨论}{国际时政｜12月29日联合国记录}{
+联合国安理会29日就美国对古巴动武举行紧急会议。联合国秘书长古特雷斯表示反对该军事行动，认为违反国际法，并呼吁以对话解决争端。联合国政治与建设和平事务部门的通报同时记录了美方关于国家安全的解释，以及古方对有关指控的否认。两国立场不能相互替代，也不是独立核实结果。中国外交部29日记者会上亦重申反对美方用武。\cite{un,china}
+}
+\columnbreak
+\newsitem{天王星的环与九颗卫星}{天文｜12月29日每日天文图}{
+NASA 29日的天文图以詹姆斯·韦布空间望远镜红外图像展示天王星及其行星环，并标出九颗卫星。红外观测能展示肉眼无法直接感知的波段，环的亮度还受尘粒散射特性、观测几何等因素影响。本图为既有影像的选图，不是当日发现九颗新卫星。NASA 标明图像来自 NASA、ESA、CSA 与 STScI。\cite{uranus}}
+
+\newsitem{火星科学任务推进热防护系统制造}{航天｜NASA 12月29日}{
+NASA 宣布艾姆斯研究中心正在为 SkyFall 火星直升机探测任务制造并集成热防护系统。这项计划拟以三架科学直升机开展探测；目前报告的是制造阶段进展，而非火星飞行已经完成。预定任务需经过后续试验、发射与着陆等阶段才能实现。与此前的机智号技术验证相比，新任务意在让飞行平台承担独立科学观测。\cite{skyfall}}
+
+\section*{编辑说明}
+本期的图与表为原创数学示意及据论文整理；无未确认许可的外部图片。以北京日期编排，国际公告按发布地时间识别，预印本按提交与列表公布日期分别标注。
+\renewcommand{\refname}{参考资料}
+\begingroup\footnotesize\sloppy
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+\end{multicols}
+\end{document}
