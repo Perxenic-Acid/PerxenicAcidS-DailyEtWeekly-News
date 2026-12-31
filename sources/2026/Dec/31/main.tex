@@ -1,0 +1,94 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{template}
+\usepackage{amsmath,amssymb,tikz}
+\SetKeys{date={2026年12月31日},vol={079},title={每日有趣新闻},author={编辑部},note={短刊｜12月30日至31日晨间观察（北京时间）。}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{documents}
+\newsitem{数一数格点，就能知道它们是否排成直线？}{数学拾趣｜格点几何｜12月30日 arXiv 新列表}{
+在方格纸上画一个三角形，三个顶点都是整数坐标。只告诉读者边界上有 $n$ 个格点、内部有 $k$ 个格点，不告诉读者三角形的形状。能否仅凭这两个数断定所有内部格点共线？Jonathan Sakunkoo、Annabella Sakunkoo 与 Dana Paquin 的一篇预印本给出了完整分类；论文于12月29日提交，30日列入 arXiv 新稿列表。\cite{lattice}
+
+\textbf{面积并不足以决定形状。} Pick 定理把格点多边形的面积 $A$ 与两个计数联系起来：
+\[
+ A=k+\frac n2-1.
+\]
+所以本问题同时固定了面积，但不能因此断言三角形内部的格点布局相同。下面两图就是反例。
+
+\begin{center}
+\begin{tikzpicture}[scale=.47]
+\begin{scope}
+\draw[gray!30,step=1] (0,0) grid (6,3);
+\draw[newsblue,thick,fill=newsblue!7,fill opacity=.3] (0,0)--(6,0)--(3,2)--cycle;
+\foreach \x in {0,...,6} \fill[newsblue] (\x,0) circle(2pt);
+\fill[newsblue] (3,2) circle(2pt);
+\foreach \x in {2,3,4} \fill[red!75!black] (\x,1) circle(3pt);
+\node[below,font=\scriptsize] at(3,-.15){甲：内部共线};
+\end{scope}
+\begin{scope}[xshift=7.3cm]
+\draw[gray!30,step=1] (0,0) grid (4,3);
+\draw[newsblue,thick,fill=newsblue!7,fill opacity=.3] (0,0)--(4,0)--(0,3)--cycle;
+\foreach \x in {0,...,4} \fill[newsblue] (\x,0) circle(2pt);
+\foreach \y in {1,2,3} \fill[newsblue] (0,\y) circle(2pt);
+\foreach \x/\y in {1/1,2/1,1/2} \fill[red!75!black] (\x,\y) circle(3pt);
+\node[below,font=\scriptsize] at(2,-.15){乙：内部不共线};
+\end{scope}
+\end{tikzpicture}
+\par{\footnotesize 图1：原创示意，两图均有8个边界点、3个内部点。红点在内部。}
+\end{center}
+甲的顶点是 $(0,0),(6,0),(3,2)$，乙的顶点是 $(0,0),(4,0),(0,3)$。二者面积都是6，但乙的三个内部点形成了另一个非退化三角形。
+
+\textbf{从边的方向到整数高度。} 若边的坐标增量为 $(u,v)$，它的格长定义为 $g=\gcd(|u|,|v|)$，即边上相邻格点间小段的数目。原因是 $(u/g,v/g)$ 为该方向的最简整数向量。三条边的格长相加恰好得到 $n$：每条边若把两个端点都计入，会多算一个，三个顶点的重复正好抵消。
+
+借助整数剪切、反射、平移和坐标交换，任一选定边可以变成从 $(0,0)$ 到 $(g,0)$ 的水平底边；顶点相应变为 $(a,b)$，其中 $b>0$，并可再剪切至 $0\leq a<b$。例如，整数剪切 $(x,y)\mapsto(x-y,y)$ 及其逆都保持整数格点。此类变换不必保持欧氏长度，却保持面积、共线性及格点计数。
+
+因此，用 $D=2A$ 表示两倍面积，可写出
+\[
+ D=gb=n+2k-2,\qquad
+ n=g+\gcd(a,b)+\gcd(a-g,b).
+\]
+这将几何问题化为关于几个整数的约束。$b$ 称为所选底边的格高，不应与原图中的垂直距离混同。}
+\end{documents}
+\clearpage
+\begin{multicols}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newsitem{一个高度为2的三角形为何特殊？}{头条续篇}{
+如果格高 $b=2$，内部格点只能处在 $y=1$ 的水平线上。记另外两边的格长为 $s,t$，由其纵向增量都是2可知 $s,t\in\{1,2\}$。结合 $n=g+s+t$ 和 $2g=n+2k-2$，本刊逐式整理得
+\[
+ n-2k=2(s+t)-2\in\{2,4,6\}.
+\]
+这个必要条件解释了论文分类为何出现三条直线。反过来，若格高与格长都很大，内部往往不止一行点。在归一化三角形中，第 $y$ 行的开区间宽度是
+\[
+ L_y=g(1-y/b).
+\]
+如 $g=4,b=3$，宽度 $L_1=8/3$、$L_2=4/3$。第一行至少能容下两个整数点，第二行至少一个；三个点自然不共线。这种按行计数可用来排除许多形状。
+
+\textbf{完整分类。} 论文定理1讨论 $n\geq3,k\geq1$，要求相应三角形确实存在，且每个这样的三角形内部均共线。作者给出的条件如下：
+\begin{center}
+\begin{tabular}{ll}
+$n$ & 迫使共线的条件\\\hline
+3 & $k=1,2,4,7$\\
+4 & $k=1,2,5$\\
+5 & 无\\
+$\geq6$ & $n-2k=2,4,6$\\
+& 或 $(n,k)=(9,1)$
+\end{tabular}
+\par{\footnotesize 表1：据论文定理整理。最后一行必须排除 $(8,3),(12,3),(12,4)$。}\cite{lattice}
+\end{center}
+这里几个小数值不能忽略：一两个点天然共线，但并不是所有计数组合都存在。$(9,1)$ 可由顶点 $(0,0),(3,0),(0,3)$ 实现；图1则展示了三条异常组合中第一组为何不能强制共线。定理的其余方向需要排除所有格高至少为3的竞争形状，并非仅凭 Pick 定理即可完成。此文为预印本，本刊未独立复核整个分类证明。}
+\columnbreak
+\newsitem{联合国再呼吁释放在也门被扣押人员}{国际时政｜12月30日联合国午间通报}{
+即将卸任的联合国秘书长古特雷斯30日再次要求胡塞方面立即、无条件释放被扣押的联合国工作人员及人道主义人员，并呼吁为被扣押者提供医疗及与家人通信的机会。通报还援引联合国人道协调部门的信息，称联合国人道航空服务前往也门的航班已暂停接近两周，人员调动受到进一步限制。这份通报代表联合国方面公布的信息及诉求；尚不能据此判断释放谈判已有何种实质进展。\cite{un}
+}
+\newsitem{年末的双子座流星雨留影}{天文｜NASA 12月30日每日天文图}{
+NASA 发布的年末天文图由12月15日在中国南部拍摄的40分钟影像合成，记录了双子座流星雨。它不是单次曝光，也不是30日重新发生流星雨。双子座流星雨源于地球经过小行星3200 Phaethon 遗留的颗粒流，颗粒进入大气层后与空气相互作用，产生短暂发光。流星在天空中各方向出现，将轨迹向后延伸则大致指向一个辐射点，这是同一方向运动的颗粒在透视投影中的表现，类似平行轨道在远处汇聚。年初的象限仪座流星雨也是值得留意的天象；实际可见数量取决于地理位置、辐射点高度、天空亮度与云量。\cite{apod}
+}
+\section*{编辑说明}
+格点示意图由本刊绘制，表格按论文定理整理。本期按北京时间编排；新稿列表日期不等同于论文提交日，天文图片公布日也不等同于拍摄日。
+\renewcommand{\refname}{参考资料}
+\begingroup\footnotesize\sloppy
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+\end{multicols}
+\end{document}
