@@ -1,0 +1,83 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{template}
+\usepackage{amsmath,amssymb,tikz}
+\SetKeys{date={2027年1月1日},vol={080},title={每日有趣新闻},author={编辑部},note={元旦短刊｜12月31日至1月1日晨间观察（北京时间）。}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{documents}
+\newsitem{如何把所有小集合恰好覆盖一次？}{数学拾趣｜组合设计｜12月31日 arXiv 新列表}{
+在七个元素中选取若干三元组，要求任意两个不同的元素恰好在一个三元组中相遇。这一规则可以用来组织配对、设计试验，也可以纯粹作为组合结构研究。若把条件推广到任意 $t$ 个元素，并让每组有 $t+1$ 个元素，构造问题会迅速变得复杂。北京交通大学 Cui 等六位作者的12月30日预印本为一族高阶 Steiner 系统给出了确定性的多项式时间构造。\cite{steiner}
+
+\textbf{定义与最小例子。} 设 $X$ 是含 $n$ 个元素的集合，$\mathcal B$ 是它的一族 $k$ 元子集（称为块）。如果 $X$ 的每个 $t$ 元子集恰好被一个块包含，就称 $(X,\mathcal B)$ 为 Steiner 系统 $S(t,k,n)$。其中 $t$ 称为设计强度。
+
+取 $X=\{1,\ldots,7\}$，把号码写成三位二进制串，令每个块的三个号码按位异或为零。任意两个不同的非零串 $x,y$ 的第三个伙伴只能是 $x\oplus y$，并且这个伙伴非零且与前两者不同。于是得到 $S(2,3,7)$，即 Fano 平面。
+\begin{center}
+\begin{tikzpicture}[scale=.88]
+\coordinate (a) at (90:2);
+\coordinate (b) at (210:2);
+\coordinate (c) at (330:2);
+\coordinate (d) at (150:1);
+\coordinate (e) at (30:1);
+\coordinate (f) at (270:1);
+\coordinate (g) at (0,0);
+\draw[newsblue,thick] (a)--(b)--(c)--cycle;
+\draw[newsblue,thick] (a)--(f) (b)--(e) (c)--(d);
+\draw[newsblue,thick] (g) circle(1);
+\foreach \p/\i in {a/1,b/2,c/4,d/3,e/5,f/6,g/7}
+ \node[circle,draw=newsblue,fill=white,inner sep=2pt] at (\p) {\small\i};
+\end{tikzpicture}
+\par{\footnotesize 图1：Fano 平面示意，六条直线和一条圆周分别表示一个块。}
+\end{center}
+块分别为 $123,145,167,246,257,347,356$（数字连写表示集合而非整数）。图中把圆也视为组合意义下的直线；这里不要求欧氏平面中的直线性质。
+
+\textbf{二重计数。} 每个块包含 $\binom{k}{t}$ 个 $t$ 元子集，所有这样的子集一共有 $\binom nt$ 个，所以
+\[
+ |\mathcal B|=\binom nt/\binom kt.
+\]
+再固定一个 $i$ 元集合 $I$（$0\leq i<t$）。包含 $I$ 的 $t$ 元子集共有 $\binom{n-i}{t-i}$ 个，每个包含 $I$ 的块恰好覆盖 $\binom{k-i}{t-i}$ 个。因此存在性至少要求
+\[
+ \binom{k-i}{t-i}\mid\binom{n-i}{t-i}.
+\]
+称满足这些整除条件的 $n$ 为容许阶数。对于 $t=2,k=3$，条件简化为 $n$ 为奇数且 $n(n-1)$ 能被6整除，即 $n\equiv1,3\pmod6$。这不是随便选一个点数就可以满足的条件。
+
+已有的普遍存在性定理指出，固定 $t<k$，充分大的容许阶数存在 Steiner 系统；但存在性与给出明确、确定性的算法并不等同。\cite{steiner}}
+\end{documents}
+\clearpage
+\begin{multicols}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newsitem{从零和集合出发，再修补遗漏}{头条续篇}{
+在 $k=t+1$ 的情形，令 $w=\operatorname{lcm}(1,\ldots,t+1)$。上述全部整除条件可归结为
+\[
+ \gcd(n-t,w)=1.
+\]
+这是论文引述并给出证明的等价条件。其主定理（定理1.1）取 $t\geq4$、$\ell\geq3t+5$，以及
+\[
+ n=3^{3\ell}-h,\qquad 0\leq h\leq w-t.
+\]
+当 $n$ 满足互素条件时，作者声称能以 $n^{O(t^3)}$ 位运算确定性地列出全部块。由此每个固定强度 $t\geq4$ 都得到无穷多个例子。注意这不是任意容许阶数的构造，也不是对 $t$ 的统一多项式复杂度保证。\cite{steiner}
+
+\textbf{为什么从零和开始？} 取三维有限域向量空间 $V=\mathbb F_{3^\ell}^3$，从中去掉一个含 $h$ 个点的集合 $H$，令 $X=V\setminus H$。如果选出的块均满足元素之和为零，任一 $t$ 元子集 $E$ 的唯一候选补点是
+\[
+ z=-\sum_{x\in E}x.
+\]
+如果 $z$ 被删除，或它已经属于 $E$，就会留下一个没有被覆盖的子集。其余子集都恰好覆盖一次，至少已经没有重复覆盖问题。进一步固定 $t-1$ 个点组成 $S$，再添加点 $x$；遗漏要求 $-\sum_{s\in S}s-x$ 落在 $H\cup S$ 中，或者等于 $x$。前一类每个目标点最多确定一个 $x$；后一类在特征3中也至多有一个解。因此每个 $S$ 最多邻接 $h+t$ 个遗漏子集。
+
+真正困难的是修复遗漏而不破坏已有覆盖。论文先将这一任务表示为带正负整数系数的线性覆盖方程，再借助有限域中互不相交的平行三点直线构造等覆盖的块交换，消除不合法的负权及重复删除。作者利用有界候选表与确定性重采样控制冲突，最终获得非负、恰覆盖一次的块族。上述零和与二重计数可直接检验；本刊未独立复核完整的冲突估计或算法复杂度。}
+\columnbreak
+\newsitem{联合国驻黎巴嫩临时部队任期结束}{国际时政｜12月31日联合国声明}{
+联合国秘书长发言人12月31日宣布，1978年成立的联合国驻黎巴嫩临时部队（UNIFIL）当日结束原任务授权，随后进入为期不超过一年的有序撤离阶段，同时履行安理会第2790号（2025年）和第2844号（2026年）决议要求的优先职能。联合国表示仍将通过驻黎巴嫩特别协调员办公室和驻地机构等渠道支持黎以双方履行第1701号决议。任期结束并非当天所有人员与设备撤离，也不表示地区争端已解决。\cite{un}
+}
+\newsitem{一年中的27次发射叠成一张图}{航天影像｜12月31日 NASA 每日天文图}{
+摄影师 Steven Madow 从美国佛罗里达州奥兰多的楼顶朝约80公里外的航天发射区拍摄，将2026年不同日期的27次发射轨迹融合为一张年末图像。NASA 在12月31日刊载了这幅作品。各次记录的拍摄时间约5分钟，设备需要防护天气并按发射日程自动准备。图像是多时段合成的观测作品，不代表某一时刻同时发生27次发射，也不是全年发射次数的统计。\cite{apod}
+}
+\newsitem{新年天象：象限仪座流星雨}{观测预告｜国际流星组织2027年历}{
+国际流星组织（IMO）预计象限仪座流星雨峰值约在1月4日协调世界时03:25，即北京时间11:25，峰时有约2.5小时的不确定性。其年历列出的天顶每小时流星数（ZHR）为80，是标准条件下校正的指标，非任何地点都能看见的实际数目。我国多数地区预报峰时处于白昼，若天空晴朗且远离城市灯光，可考虑4日天亮前观察上升阶段；届时月光干扰相对较小。\cite{imo}
+}
+\renewcommand{\refname}{参考资料}
+\begingroup\footnotesize\sloppy
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+\end{multicols}
+\end{document}
