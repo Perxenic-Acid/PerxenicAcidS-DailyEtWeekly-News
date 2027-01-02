@@ -1,0 +1,90 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{template}
+\usepackage{amsmath,amssymb,tikz}
+\SetKeys{date={2027年1月2日},vol={081},title={每日有趣新闻},author={编辑部},note={短刊｜1月1日至2日晨间观察（北京时间）。}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{documents}
+\newsitem{随机连边，为什么会产生三维球面？}{数学拾趣｜随机拓扑｜1月1日 arXiv 新列表}{
+给定大量顶点，对任意两点掷一次硬币，按某种概率连边。再把图中的每个完全子图填成一个高维单形。由此得到的空间看似无规则，但在一定连边密度下，它的同伦类型竟可能简化为许多个三维球面在一点相连。Meet Mehta 的预印本（12月30日提交，1月1日列入新稿列表）给出了这一结论在部分参数区间内的证明。\cite{flag}
+
+\textbf{从图到旗复形。} Erdős--Rényi 随机图 $G(n,p)$ 有 $n$ 个顶点，每对不同顶点独立以概率 $p$ 相连。将其中每个有 $j+1$ 个点的完全子图视为一个 $j$ 维单形，便得到旗复形（又称团复形）$X(n,p)$。例如三条边围成的三角形自动包含二维内部；四个两两相连的顶点形成一个有内部的三维四面体，而不是单纯四面体表面。
+
+\begin{center}
+\begin{minipage}{.96\columnwidth}
+\centering
+\begin{tikzpicture}[scale=.9]
+\begin{scope}
+\draw[newsblue,thick] (0,0)--(1.65,0)--(1.65,1.65)--(0,1.65)--cycle;
+\foreach \x/\y in {0/0,1.65/0,1.65/1.65,0/1.65}
+ \fill[newsblue] (\x,\y) circle(2pt);
+\node[font=\scriptsize,below] at(.825,-.08){甲：存在一维洞};
+\end{scope}
+\begin{scope}[xshift=2.65cm]
+\fill[newsblue!15] (0,0) rectangle (1.65,1.65);
+\draw[newsblue,thick] (0,0)--(1.65,0)--(1.65,1.65)--(0,1.65)--cycle (0,0)--(1.65,1.65);
+\foreach \x/\y in {0/0,1.65/0,1.65/1.65,0/1.65}
+ \fill[newsblue] (\x,\y) circle(2pt);
+\node[font=\scriptsize,below] at(.825,-.08){乙：两个三角形填洞};
+\end{scope}
+\end{tikzpicture}
+\par{\footnotesize 图1：本刊示意。仅添加一条对角边就使团复形多了两个面。}
+\end{minipage}
+\end{center}
+
+\textbf{同调检测什么？} 记 $C_j$ 为由有向 $j$ 维单形生成的整数自由阿贝尔群，边界算子 $\partial_j:C_j\to C_{j-1}$ 把单形映到它的交错边界。因为连续取两次边界为零，$\partial_j\partial_{j+1}=0$，故可以定义
+\[
+ H_j(X;\mathbb Z)=
+ \ker\partial_j/\operatorname{im}\partial_{j+1}.
+\]
+它衡量闭合的 $j$ 维链中，哪些不能表示成更高维链的边界。图1左边的四条边可组成闭合环，却没有二维单形可填入，所以 $H_1\cong\mathbb Z$；右边的同一个环已经是两个三角形的边界和，故 $H_1=0$。
+
+整数系数还携带有理数系数看不到的信息。例如抽象阿贝尔群 $\mathbb Z/2\mathbb Z$ 非零，但与 $\mathbb Q$ 作张量积后变为零。这种有限阶元素称为挠元。即使已证明某个有限复形的有理同调为零，也不能由此直接得到整数同调为零。
+}
+\end{documents}
+\clearpage
+\begin{multicols}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newsitem{密度在什么区间时，球面结构会出现？}{头条续篇}{
+论文定理1.2给出了新的整数同调消失界：对任意固定 $\varepsilon,K>0$，当 $n$ 充分大且 $p\geq n^{-2/7+\varepsilon}$ 时，
+\[
+ \Pr[H_2(X(n,p);\mathbb Z)\ne0]\leq n^{-K}.
+\]
+结合此前关于单连通与降维的研究，推论1.3声称在以下区间内，以高概率得到三维球面的楔和：
+\[
+ n^{-2/7+\varepsilon}\leq p
+ \leq n^{-1/4-\varepsilon}.
+\]
+楔和是若干球面各选一点并将这些点识为同一点所得的空间；三维球面 $S^3$ 是四维欧氏空间中的单位球面，不能误解为实心球。这里的高概率指概率随 $n$ 趋于无穷而趋于1。
+
+记球面数为 $\beta$。论文还给出
+\[
+ X\simeq\bigvee_{i=1}^{\beta} S^3,\quad
+ \frac{\beta}{\binom n4 p^6}
+ \xrightarrow{\rm P}1.
+\]
+其中箭头表示依概率收敛。为何有 $\binom n4 p^6$？任选四个点，两两相连需要六条边同时出现。由于独立性，这个事件的概率是 $p^6$。利用期望的线性性，三维单形数的期望恰为上式分母。但每个四面体并不对应一个独立球面，二者只是渐近同阶且比值趋于1。
+
+\textbf{指数的来源。} 论文将有限整数二阶同调群的阶作为势，并限制初始势的对数约为 $n^{3c}p^{-6}$，其中 $c>0$ 可以取很小。在适用的密度区间，添加边能使该群变为它的商群；每次严格消去非零类，群的阶至少减半。另一方面，相对固定比例的密度增长会增加约 $n^2p$ 条边。核心比较是
+\[
+ \frac{p^{-6}}{n^2p}=n^{-2}p^{-7}.
+\]
+若 $p=n^{-\alpha}$，此式在 $\alpha<2/7$ 时趋于零。这解释了 $2/7$ 的来源；实际证明还必须处理同调生成元、概率依赖与局部构形，不能仅靠数量级估计。\cite{flag}
+
+该结果覆盖的是 Kahle 三维球面楔和猜想的一部分区间，而非全部区间或任意维数问题；目前属于预印本，尚不应视作已同行评议的结论。}
+\columnbreak
+\newsitem{联合国进入临时秘书长任期}{国际时政｜1月1日任期开始}{
+按照联合国大会12月23日作出的任命，来自圭亚那的凯瑟琳·波拉德自2027年1月1日起担任临时秘书长，任至2月28日。安理会第2846号（2026年）决议建议这一过渡安排，并规定她不作为下一任正式秘书长的候选人。古特雷斯的第二个任期于去年底结束。此次安排保证组织行政领导的连续性，但正式继任者仍须由安理会推荐、联合国大会任命；两个月的临时期限不意味着继任遴选已尘埃落定。\cite{un}
+}
+\newsitem{一张照片，跨越从恒星到星系的尺度}{天文｜1月1日每日天文图}{
+NASA 元旦天文图展示了新西兰 Te Arai 海岸上空的南半球夏夜。摄影者在多个夜晚累计曝光约11小时，将银河、船底座星云、巴纳德环和大小麦哲伦云等纳入全景。天狼星距地球约8.6光年，而画面中的麦哲伦云距离逾十万光年。它们的视角接近并不意味着空间距离接近；全景将不同距离、尺度的天体投影在同一张照片中。\cite{apod}
+}
+\newsitem{地球观测的三个周年节点}{地球科学｜NASA 1月1日}{NASA 地球观测站以历年卫星影像拼成2027字样，并整理了今年几个周年：5月4日是 Aqua 卫星发射25周年，7月23日是 Landsat 1 发射55周年，9月为《蒙特利尔议定书》40周年。长期重叠的观测计划有助于校准不同仪器、建立跨代际数据序列。拼图来自不同日期，经过裁切、旋转等处理，而非一张当日拍摄的原始卫星照片。\cite{earth}}
+\renewcommand{\refname}{参考资料}
+\begingroup\footnotesize\sloppy
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+\end{multicols}
+\end{document}
